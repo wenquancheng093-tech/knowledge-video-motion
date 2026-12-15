@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸边擦除</title>
+<style>*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%}body{background:#16271f}svg{width:100%;height:100%;display:block;font-family:system-ui,sans-serif}</style><script src="motion.js"></script></head>
+<body><main id="root" data-composition-id="TH-013" data-start="0" data-duration="4" data-width="1280" data-height="720" data-fps="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="纸边擦除">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f3e9" />
+<g id="old">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#193c35" /><text x="92" y="383" fill="#fffef5" font-size="100" font-weight="600" text-anchor="start" >记录问题</text>
+</g>
+<g id="new">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#eff0da" /><text x="92" y="383" fill="#18382e" font-size="100" font-weight="600" text-anchor="start" >寻找证据</text>
+</g>
+<g id="wipe">
+<path d="M-1500 0 H-84 l20 70 -21 70 26 77 -12 88 25 76 -30 73 24 90 -12 81 24 95 H-1500 Z" fill="#4f9477"/><path d="M-84 0 l20 70 -21 70 26 77 -12 88 25 76 -30 73 24 90 -12 81 24 95" stroke="#fff6dd" stroke-width="16" fill="none"/>
+</g>
+
+</svg></main>
+<script>
+const timeline = clipMotion.timeline({paused:true});
+timeline.set("#new",{opacity:0},0);
+timeline.to("#wipe",{x:1450,duration:.56,ease:"power1.in"},1.23);
+timeline.set("#new",{opacity:1},1.79);
+timeline.to("#wipe",{x:2900,duration:.58,ease:"power1.out"},1.79);
+timeline.to({}, {duration:0.01}, 3.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["TH-013"] = timeline;
+if (location.protocol === 'file:') {
+  timeline.play();
+  document.addEventListener('click', () => timeline.restart());
+}
+</script></body></html>

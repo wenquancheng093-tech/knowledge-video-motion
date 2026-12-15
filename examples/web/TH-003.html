@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script src="motion.js"></script></head><body>
+  <style>
+    #root[data-composition-id="th-003"] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: #f5f7fc; background: #10192e; }
+    #root[data-composition-id="th-003"] * { box-sizing: border-box; }
+    #root[data-composition-id="th-003"] .clip { position: absolute; inset: 0; overflow: hidden; }
+    .th3-overview { background: radial-gradient(circle at 48% 80%, #203455, #10192e 68%); }
+    .th3-overview h1 { position: absolute; top: 84px; left: 80px; margin: 0; font-size: 58px; letter-spacing: -.03em; font-weight: 800; }
+    .th3-overview h1 span { color: #f5c961; }
+    .th3-cards { position: absolute; left: 80px; right: 80px; top: 260px; display: flex; gap: 22px; }
+    .th3-card { width: 263px; height: 270px; border-radius: 24px; background: #f7f7f2; color: #12253d; border: 3px solid #e5e7e2; box-shadow: 0 23px 43px #0005; padding: 31px; }
+    .th3-card.selected { background: #f7cd69; border-color: #ffdc83; }
+    .th3-card .num { font-size: 24px; font-weight: 900; color: #66758a; }
+    .th3-card.selected .num { color: #7d5e17; }
+    .th3-card .icon { margin-top: 33px; width: 54px; height: 54px; border-radius: 15px; background: #1f7890; }
+    .th3-card.selected .icon { background: #293d60; }
+    .th3-card .label { margin-top: 20px; font-size: 41px; font-weight: 800; }
+    .th3-detail { background: #f5f6f1; color: #16273c; }
+    .th3-detail::before { content: ""; position: absolute; width: 620px; height: 620px; right: -100px; top: -190px; border-radius: 50%; background: #dcefe7; }
+    .th3-detail-head { position: absolute; left: 84px; top: 70px; }
+    .th3-detail-head .number { display: inline-flex; width: 72px; height: 72px; border-radius: 19px; align-items: center; justify-content: center; background: #eebf53; color: #1d3040; font-size: 32px; font-weight: 900; vertical-align: middle; }
+    .th3-detail-head h2 { display: inline-block; margin: 0 0 0 24px; font-size: 68px; vertical-align: middle; letter-spacing: -.03em; }
+    .th3-detail-cards { position: absolute; left: 84px; top: 259px; width: 1112px; display: flex; gap: 28px; }
+    .th3-detail-card { flex: 1; height: 275px; border-radius: 26px; background: white; border: 2px solid #dae4df; box-shadow: 0 16px 35px #2647361b; padding: 38px 46px; }
+    .th3-detail-card .step { font-size: 27px; color: #178f8c; font-weight: 900; }
+    .th3-detail-card .value { margin-top: 45px; font-size: 48px; font-weight: 800; }
+    .th3-progress { position: absolute; right: 92px; top: 99px; display: flex; gap: 11px; }
+    .th3-progress i { width: 15px; height: 15px; border-radius: 50%; background: #cad8d2; }
+    .th3-progress i:nth-child(2) { background: #eaaf39; width: 33px; border-radius: 8px; }
+  </style>
+  <div id="root" data-composition-id="th-003" data-width="1280" data-height="720" data-duration="4">
+    <section id="th3-overview" class="clip th3-overview" data-start="0" data-duration="2.0" data-track-index="0">
+      <h1 id="th3-title">制作一条<span>知识视频</span></h1>
+      <div class="th3-cards">
+        <div class="th3-card"><div class="num">01</div><div class="icon"></div><div class="label">选题</div></div>
+        <div class="th3-card selected" id="th3-selected"><div class="num">02</div><div class="icon"></div><div class="label">脚本</div></div>
+        <div class="th3-card"><div class="num">03</div><div class="icon"></div><div class="label">配音</div></div>
+        <div class="th3-card"><div class="num">04</div><div class="icon"></div><div class="label">画面</div></div>
+      </div>
+    </section>
+    <section id="th3-detail" class="clip th3-detail" data-start="2" data-duration="2" data-track-index="0">
+      <div class="th3-detail-head" id="th3-detail-head"><span class="number">02</span><h2>脚本</h2></div>
+      <div class="th3-progress"><i></i><i></i><i></i><i></i></div>
+      <div class="th3-detail-cards">
+        <div class="th3-detail-card"><div class="step">第一步</div><div class="value">先给观点</div></div>
+        <div class="th3-detail-card"><div class="step">第二步</div><div class="value">补上证据</div></div>
+      </div>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const tl = clipMotion.timeline({ paused: true });
+      tl.fromTo('#th3-title', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .38, ease: 'power3.out' }, .08);
+      tl.fromTo('.th3-card', { y: 65, scale: .88 }, { y: 0, scale: 1, duration: .42, stagger: .1, ease: 'back.out(1.3)' }, .28);
+      tl.to('.th3-card:not(.selected)', { opacity: .36, y: 28, scale: .94, duration: .33, ease: 'power2.inOut' }, 1.37);
+      tl.to('#th3-selected', { scale: 1.14, y: -24, duration: .35, ease: 'power2.out' }, 1.37);
+      tl.fromTo('#th3-detail-head', { opacity: 0, x: -52 }, { opacity: 1, x: 0, duration: .32, ease: 'power3.out' }, 2.04);
+      tl.fromTo('.th3-detail-card', { opacity: 0, y: 52 }, { opacity: 1, y: 0, duration: .4, stagger: .17, ease: 'power3.out' }, 2.38);
+      window.__timelines['th-003'] = tl;
+    })();
+  </script>
+</body></html>

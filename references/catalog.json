@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16",
+  "updated_at": "2026-12-15",
   "recipes": [
     {
       "id": "FX-001",
@@ -17,7 +17,8 @@
       "editable_example": "examples/FX-001/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-001.html"
     },
     {
       "id": "FX-002",
@@ -34,7 +35,8 @@
       "editable_example": "examples/FX-002/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-002.html"
     },
     {
       "id": "FX-003",
@@ -51,7 +53,8 @@
       "editable_example": "examples/FX-003/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-003.html"
     },
     {
       "id": "FX-004",
@@ -68,7 +71,8 @@
       "editable_example": "examples/FX-004/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": "A 变体：提问与背景问号。其他标题叠层方式尚无独立示范。"
+      "variant_note": "A 变体：提问与背景问号。其他标题叠层方式尚无独立示范。",
+      "offline_example": "examples/web/FX-004.html"
     },
     {
       "id": "FX-005",
@@ -86,7 +90,8 @@
       "editable_example": "examples/FX-005/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": "只示范第 5 种双行透视变体；另外 4 种尚无独立示范。"
+      "variant_note": "只示范第 5 种双行透视变体；另外 4 种尚无独立示范。",
+      "offline_example": "examples/web/FX-005.html"
     },
     {
       "id": "FX-006",
@@ -104,7 +109,8 @@
       "editable_example": "examples/FX-006/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": "只示范第 3 种三行旧字变淡变体；另外 2 种尚无独立示范。"
+      "variant_note": "只示范第 3 种三行旧字变淡变体；另外 2 种尚无独立示范。",
+      "offline_example": "examples/web/FX-006.html"
     },
     {
       "id": "FX-007",
@@ -121,7 +127,8 @@
       "editable_example": "examples/FX-007/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-007.html"
     },
     {
       "id": "FX-008",
@@ -139,7 +146,8 @@
       "editable_example": "examples/FX-008/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-008.html"
     },
     {
       "id": "FX-009",
@@ -157,7 +165,8 @@
       "editable_example": "examples/FX-009/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": "十组字幕菜单中只示范第 1 组“向下溶解＋折叠”；另外 9 组尚无独立示范。"
+      "variant_note": "十组字幕菜单中只示范第 1 组“向下溶解＋折叠”；另外 9 组尚无独立示范。",
+      "offline_example": "examples/web/FX-009.html"
     },
     {
       "id": "FX-010",
@@ -176,7 +185,8 @@
       "editable_example": "examples/FX-010/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": "只示范 C 变体“三张卡从叠放到横向展开”；原版逐张点亮和人物关键词卡尚无独立示范。"
+      "variant_note": "只示范 C 变体“三张卡从叠放到横向展开”；原版逐张点亮和人物关键词卡尚无独立示范。",
+      "offline_example": "examples/web/FX-010.html"
     },
     {
       "id": "FX-011",
@@ -193,7 +203,8 @@
       "editable_example": "examples/FX-011/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-011.html"
     },
     {
       "id": "FX-012",
@@ -210,7 +221,8 @@
       "editable_example": "examples/FX-012/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-012.html"
     },
     {
       "id": "FX-013",
@@ -227,7 +239,8 @@
       "editable_example": "examples/FX-013/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-013.html"
     },
     {
       "id": "FX-014",
@@ -244,7 +257,8 @@
       "editable_example": "examples/FX-014/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-014.html"
     },
     {
       "id": "FX-015",
@@ -261,7 +275,8 @@
       "editable_example": "examples/FX-015/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-015.html"
     },
     {
       "id": "FX-016",
@@ -279,7 +294,8 @@
       "editable_example": "examples/FX-016/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-016.html"
     },
     {
       "id": "FX-017",
@@ -296,7 +312,8 @@
       "editable_example": "examples/FX-017/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-017.html"
     },
     {
       "id": "FX-018",
@@ -314,7 +331,8 @@
       "editable_example": "examples/FX-018/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-018.html"
     },
     {
       "id": "FX-019",
@@ -333,7 +351,8 @@
       "editable_example": "examples/FX-019/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-019.html"
     },
     {
       "id": "FX-020",
@@ -351,7 +370,8 @@
       "editable_example": "examples/FX-020/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-020.html"
     },
     {
       "id": "FX-021",
@@ -369,7 +389,8 @@
       "editable_example": "examples/FX-021/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-021.html"
     },
     {
       "id": "FX-022",
@@ -388,7 +409,8 @@
       "editable_example": "examples/FX-022/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-022.html"
     },
     {
       "id": "FX-023",
@@ -406,7 +428,1028 @@
       "editable_example": "examples/FX-023/index.html",
       "demo_aspect_ratio": "16:9",
       "demo_status": "horizontal-single-example",
-      "variant_note": null
+      "variant_note": null,
+      "offline_example": "examples/web/FX-023.html"
+    },
+    {
+      "id": "TH-001",
+      "name": "人物让位给证据",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "口播转实证、产品界面、案例展示"
+      ],
+      "principle": "证据页接管主画面，人物在侧边/角落小窗继续出现",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-001-preview.mp4",
+      "editable_example": "examples/web/TH-001.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-001"
+    },
+    {
+      "id": "TH-002",
+      "name": "同屏口播信息卡",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "边讲边展示 1—3 个要点"
+      ],
+      "principle": "人物位置稳定，旁边卡片按讲述替换",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-002-preview.mp4",
+      "editable_example": "examples/web/TH-002.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-002"
+    },
+    {
+      "id": "TH-003",
+      "name": "总览到单项",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "工具清单、多个方案逐个讲"
+      ],
+      "principle": "先给全列表，再突出当前项并进入详情",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-003-preview.mp4",
+      "editable_example": "examples/web/TH-003.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-003"
+    },
+    {
+      "id": "TH-003-flip",
+      "name": "总览翻到详情",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "回顾一套工具，展开其中一项"
+      ],
+      "principle": "缩略图填满网格，整面卡翻到单个项目的详情",
+      "recipe": "references/presenter-scenes.md#th-003-flip",
+      "preview": "demos/TH-003-flip-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-003-flip",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-003 的变体",
+      "offline_example": "examples/index.html#TH-003-flip"
+    },
+    {
+      "id": "TH-004",
+      "name": "并列卡逐项聚焦",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "2—4 项比较、并列理由"
+      ],
+      "principle": "多卡同屏，当前项增强，其余退后",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-004-preview.mp4",
+      "editable_example": "examples/web/TH-004.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-004"
+    },
+    {
+      "id": "TH-004-center",
+      "name": "三卡轮换到前排",
+      "category": "连续动作与揭晓",
+      "tags": [
+        "连续动作与揭晓",
+        "三种模式、方案轮播、作品选样"
+      ],
+      "principle": "三张卡保留身份，讲到的一张移至中间放大，前一张退到侧边",
+      "recipe": "references/continuity.md#th-004-center",
+      "preview": "demos/TH-004-center-preview.mp4",
+      "editable_example": "examples/continuity/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-004 的变体",
+      "offline_example": "examples/index.html#TH-004-center"
+    },
+    {
+      "id": "TH-004-choice",
+      "name": "选项逐行反白锁定",
+      "category": "字幕",
+      "tags": [
+        "字幕",
+        "问答、投票揭晓、几个选项里做最终推荐"
+      ],
+      "principle": "列表先完整呈现，浅底深字的选区从 A 移到 B、C，最终答案改为强调色",
+      "recipe": "references/caption-trio.md",
+      "preview": "demos/TH-004-choice-preview.mp4",
+      "editable_example": "examples/web/TH-004-choice.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-004 的变体",
+      "offline_example": "examples/index.html#TH-004-choice"
+    },
+    {
+      "id": "TH-004-portrait",
+      "name": "竖屏并列卡逐项聚焦",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "竖屏清单、方案比较、卖点并列"
+      ],
+      "principle": "纵向叠放卡片，按语义轮流强调当前项",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-004-portrait-preview.mp4",
+      "editable_example": "examples/web/TH-004-portrait.html",
+      "demo_aspect_ratio": "9:16",
+      "demo_status": "portrait-single-example",
+      "variant_note": "主编号 TH-004 的变体",
+      "offline_example": "examples/index.html#TH-004-portrait"
+    },
+    {
+      "id": "TH-005",
+      "name": "章节标题桥",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "新话题、新步骤、多场景教程"
+      ],
+      "principle": "短标题独占一拍，再进入新段落",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-005-preview.mp4",
+      "editable_example": "examples/web/TH-005.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-005"
+    },
+    {
+      "id": "TH-006",
+      "name": "页内条件递进",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "判断条件、流程、因果展开"
+      ],
+      "principle": "同页逐项补充条件，既有信息保留",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-006-preview.mp4",
+      "editable_example": "examples/web/TH-006.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-006"
+    },
+    {
+      "id": "TH-007",
+      "name": "关键词字幕强调",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "观点句、转折、数字"
+      ],
+      "principle": "基础字幕正常更新，关键词变色/增重/短暂放大",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-007-preview.mp4",
+      "editable_example": "examples/web/TH-007.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-007"
+    },
+    {
+      "id": "TH-007-type",
+      "name": "光标跟随短指令",
+      "category": "连续动作与揭晓",
+      "tags": [
+        "连续动作与揭晓",
+        "呈现可复制的短指令、搜索词、字幕重点"
+      ],
+      "principle": "固定输入区按语义输入，光标贴着字尾，关键短语换色后停住",
+      "recipe": "references/continuity.md#th-007-type",
+      "preview": "demos/TH-007-type-preview.mp4",
+      "editable_example": "examples/continuity/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-007 的变体",
+      "offline_example": "examples/index.html#TH-007-type"
+    },
+    {
+      "id": "TH-008",
+      "name": "录屏目标聚焦",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "点击按钮、输入框、菜单"
+      ],
+      "principle": "全局界面转局部切近，箭头、光标提示目标",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-008-preview.mp4",
+      "editable_example": "examples/web/TH-008.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-008"
+    },
+    {
+      "id": "TH-009",
+      "name": "输入到结果",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "AI 工具、软件工作流教程"
+      ],
+      "principle": "输入、必要等待、结果依次呈现",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-009-preview.mp4",
+      "editable_example": "examples/web/TH-009.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-009"
+    },
+    {
+      "id": "TH-009-drawer",
+      "name": "画面收小与评论区上推",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "演示评论区操作、底部面板交互"
+      ],
+      "principle": "主画面等比缩到上方，下方抽屉升起，输入后出现反馈",
+      "recipe": "references/presenter-scenes.md#th-009-drawer",
+      "preview": "demos/TH-009-drawer-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-009-drawer",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-009 的变体",
+      "offline_example": "examples/index.html#TH-009-drawer"
+    },
+    {
+      "id": "TH-010",
+      "name": "白板关系累积",
+      "category": "口播与画面",
+      "tags": [
+        "口播与画面",
+        "抽象概念、流程、机制"
+      ],
+      "principle": "图形和文字逐段绘制，关系线逐步补全",
+      "recipe": "references/core-recipes.md",
+      "preview": "demos/TH-010-preview.mp4",
+      "editable_example": "examples/web/TH-010.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-010"
+    },
+    {
+      "id": "TH-011",
+      "name": "进度点换页",
+      "category": "换页与流程",
+      "tags": [
+        "换页与流程",
+        "多项目、多工具系列"
+      ],
+      "principle": "章节编号/进度点保持，主体内容按项更替",
+      "recipe": "references/phase2-recipes.md",
+      "preview": "demos/TH-011-preview.mp4",
+      "editable_example": "examples/web/TH-011.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-011"
+    },
+    {
+      "id": "TH-012",
+      "name": "卡片页淡出再入",
+      "category": "换页与流程",
+      "tags": [
+        "换页与流程",
+        "从一组信息转另一组"
+      ],
+      "principle": "原卡片页退出，新页卡片错时出现",
+      "recipe": "references/phase2-recipes.md",
+      "preview": "demos/TH-012-preview.mp4",
+      "editable_example": "examples/web/TH-012.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-012"
+    },
+    {
+      "id": "TH-013",
+      "name": "纸边擦除",
+      "category": "换页与流程",
+      "tags": [
+        "换页与流程",
+        "风格化章节换场"
+      ],
+      "principle": "纸张边缘掠过画面，露出下一章节",
+      "recipe": "references/phase2-recipes.md",
+      "preview": "demos/TH-013-preview.mp4",
+      "editable_example": "examples/web/TH-013.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-013"
+    },
+    {
+      "id": "TH-014",
+      "name": "流程节点连接",
+      "category": "换页与流程",
+      "tags": [
+        "换页与流程",
+        "工作流、因果、双 Agent 配合"
+      ],
+      "principle": "节点、箭头、结果卡沿流程出现",
+      "recipe": "references/phase2-recipes.md",
+      "preview": "demos/TH-014-preview.mp4",
+      "editable_example": "examples/web/TH-014.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-014"
+    },
+    {
+      "id": "TH-015",
+      "name": "界面上叠结论",
+      "category": "换页与流程",
+      "tags": [
+        "换页与流程",
+        "从界面提炼一个结论"
+      ],
+      "principle": "录屏保留为背景，局部盖短标签/数值/判断",
+      "recipe": "references/phase2-recipes.md",
+      "preview": "demos/TH-015-preview.mp4",
+      "editable_example": "examples/web/TH-015.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-015"
+    },
+    {
+      "id": "TH-015-focus",
+      "name": "背景虚化补要点",
+      "category": "连续动作与揭晓",
+      "tags": [
+        "连续动作与揭晓",
+        "从示例提炼方法、在产品展示间补两条提醒"
+      ],
+      "principle": "示例留在原位，背景失焦，说明分行出现，读完回到清晰原景",
+      "recipe": "references/continuity.md#th-015-focus",
+      "preview": "demos/TH-015-focus-preview.mp4",
+      "editable_example": "examples/continuity/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-015 的变体",
+      "offline_example": "examples/index.html#TH-015-focus"
+    },
+    {
+      "id": "TH-016",
+      "name": "低动效口播基线",
+      "category": "换页与流程",
+      "tags": [
+        "换页与流程",
+        "长篇经验、观点密集但证据少"
+      ],
+      "principle": "人物稳定，字幕与章节标签承担节奏",
+      "recipe": "references/phase2-recipes.md",
+      "preview": "demos/TH-016-preview.mp4",
+      "editable_example": "examples/web/TH-016.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-016"
+    },
+    {
+      "id": "TH-017",
+      "name": "指标卡浮起计数",
+      "category": "数据面板",
+      "tags": [
+        "数据面板",
+        "同页解释两三个核心指标、运营复盘、产品实测"
+      ],
+      "principle": "面板推近，指标卡逐张浮起计数，归位后拉回全景",
+      "recipe": "references/ui-panel.md",
+      "preview": "demos/TH-017-preview.mp4",
+      "editable_example": "examples/web/TH-017.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-017"
+    },
+    {
+      "id": "TH-018",
+      "name": "同画布斜移换焦",
+      "category": "素材切换",
+      "tags": [
+        "素材切换",
+        "从 A 方案讲到相关的 B 方案；界面总览转相邻区域"
+      ],
+      "principle": "两张素材固定在大画布的不同位置，镜头从第一张拉开，斜移后停在第二张",
+      "recipe": "references/transitions.md#th-018",
+      "preview": "demos/TH-018-preview.mp4",
+      "editable_example": "examples/web/TH-018.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-018"
+    },
+    {
+      "id": "TH-019",
+      "name": "骨架分区填充",
+      "category": "素材切换",
+      "tags": [
+        "素材切换",
+        "产品参数页、软件看板、信息较密的知识卡"
+      ],
+      "principle": "固定好各区空位，按讲解顺序将主图和字段逐一填进去",
+      "recipe": "references/transitions.md#th-019",
+      "preview": "demos/TH-019-preview.mp4",
+      "editable_example": "examples/web/TH-019.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-019"
+    },
+    {
+      "id": "TH-020",
+      "name": "多图落下收拢",
+      "category": "素材切换",
+      "tags": [
+        "素材切换",
+        "多选少、入围名单、选品推荐"
+      ],
+      "principle": "候选图先错落进入，落选项退出，入选项收成一组",
+      "recipe": "references/transitions.md#th-020",
+      "preview": "demos/TH-020-preview.mp4",
+      "editable_example": "examples/web/TH-020.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-020"
+    },
+    {
+      "id": "TH-021",
+      "name": "五条切片换图",
+      "category": "素材切换",
+      "tags": [
+        "素材切换",
+        "同系列产品、版本、作品的连续切换"
+      ],
+      "principle": "两张等大图共用一扇窗口，新图五个竖条错时向上进入，最后拼完整",
+      "recipe": "references/transitions.md#th-021",
+      "preview": "demos/TH-021-preview.mp4",
+      "editable_example": "examples/web/TH-021.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-021"
+    },
+    {
+      "id": "TH-022",
+      "name": "关键词碰撞替换",
+      "category": "字幕",
+      "tags": [
+        "字幕",
+        "纠正常见误解、从旧流程切到新方法、解释前后变化"
+      ],
+      "principle": "旧词先出现，新词从左向右滑入，同时把旧词推出；新词占据原来的阅读位置",
+      "recipe": "references/caption-trio.md",
+      "preview": "demos/TH-022-preview.mp4",
+      "editable_example": "examples/web/TH-022.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-022"
+    },
+    {
+      "id": "TH-023",
+      "name": "标题检索放大",
+      "category": "字幕",
+      "tags": [
+        "字幕",
+        "工具名、产品名、术语中只有一部分需要强调"
+      ],
+      "principle": "标题整行可读，局部圆形镜片沿字面扫过，落在要强调的几个字上",
+      "recipe": "references/caption-trio.md",
+      "preview": "demos/TH-023-preview.mp4",
+      "editable_example": "examples/web/TH-023.html",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-023"
+    },
+    {
+      "id": "TH-024",
+      "name": "环轨卡片绕主体",
+      "category": "人物分层",
+      "tags": [
+        "人物分层",
+        "人物或产品居中，开场预览同主题的多个成果"
+      ],
+      "principle": "多张卡沿椭圆前后绕行，正前卡最大，侧卡变窄，后卡受主体遮挡",
+      "recipe": "references/layered-presenter.md",
+      "preview": "demos/TH-024-preview.mp4",
+      "editable_example": "examples/layers/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-024"
+    },
+    {
+      "id": "TH-024-deck",
+      "name": "卡片环绕",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "盘点作品、介绍一组工具"
+      ],
+      "principle": "多张竖卡有前有后地绕过主体，正面卡在胸前放大",
+      "recipe": "references/presenter-scenes.md#th-024-deck",
+      "preview": "demos/TH-024-deck-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-024-deck",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-024 的变体",
+      "offline_example": "examples/index.html#TH-024-deck"
+    },
+    {
+      "id": "TH-025",
+      "name": "人后大字揭题",
+      "category": "人物分层",
+      "tags": [
+        "人物分层",
+        "口播开题、反问、报章名、产品关键词"
+      ],
+      "principle": "短标题在主体背后按阅读顺序显现，头和手遮住局部笔画",
+      "recipe": "references/layered-presenter.md",
+      "preview": "demos/TH-025-preview.mp4",
+      "editable_example": "examples/layers/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-025"
+    },
+    {
+      "id": "TH-025-cover",
+      "name": "杂志封面",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "自我介绍、系列或产品亮相"
+      ],
+      "principle": "高挑的衬线刊头从上方落下，回弹一次，主体压在刊头前",
+      "recipe": "references/presenter-scenes.md#th-025-cover",
+      "preview": "demos/TH-025-cover-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-025-cover",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-025 的变体",
+      "offline_example": "examples/index.html#TH-025-cover"
+    },
+    {
+      "id": "TH-025-rise",
+      "name": "头后大字",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "开场第一次说出主题"
+      ],
+      "principle": "短标题从头顶后方升起，一次停稳",
+      "recipe": "references/presenter-scenes.md#th-025-rise",
+      "preview": "demos/TH-025-rise-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-025-rise",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": "主编号 TH-025 的变体",
+      "offline_example": "examples/index.html#TH-025-rise"
+    },
+    {
+      "id": "TH-026",
+      "name": "否定词划线",
+      "category": "图文卡点",
+      "tags": [
+        "图文卡点",
+        "排除误解、说明省去了哪些操作"
+      ],
+      "principle": "先亮出原词，随否定词逐项横划",
+      "recipe": "references/editing-prompts.md",
+      "preview": "demos/TH-026-preview.mp4",
+      "editable_example": "examples/cues/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-026"
+    },
+    {
+      "id": "TH-027",
+      "name": "缩略图墙展开转场",
+      "category": "图文卡点",
+      "tags": [
+        "图文卡点",
+        "开场作品集、批量成果转一个案例"
+      ],
+      "principle": "多张缩略图铺满，再收回单一主画面",
+      "recipe": "references/editing-prompts.md",
+      "preview": "demos/TH-027-preview.mp4",
+      "editable_example": "examples/cues/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-027"
+    },
+    {
+      "id": "TH-028",
+      "name": "波形关键词触发卡",
+      "category": "图文卡点",
+      "tags": [
+        "图文卡点",
+        "展示口播卡点、讲解音画同步"
+      ],
+      "principle": "播放头过标记时同步亮词并弹卡",
+      "recipe": "references/editing-prompts.md",
+      "preview": "demos/TH-028-preview.mp4",
+      "editable_example": "examples/cues/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-028"
+    },
+    {
+      "id": "TH-029",
+      "name": "母版卡展开为实例",
+      "category": "图文卡点",
+      "tags": [
+        "图文卡点",
+        "模板复用教学、同一结构换多组数据"
+      ],
+      "principle": "展示一张母版，再展开同版的多个实例",
+      "recipe": "references/editing-prompts.md",
+      "preview": "demos/TH-029-preview.mp4",
+      "editable_example": "examples/cues/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-029"
+    },
+    {
+      "id": "TH-030",
+      "name": "作品长廊推进",
+      "category": "剪辑教程",
+      "tags": [
+        "剪辑教程",
+        "开场从一批成片中挑出一个案例"
+      ],
+      "principle": "多层作品从两侧掠过，视线沿中轴推到一件作品并停稳",
+      "recipe": "references/ai-editing-cues.md#th-030",
+      "preview": "demos/TH-030-preview.mp4",
+      "editable_example": "examples/weekly/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-030"
+    },
+    {
+      "id": "TH-031",
+      "name": "卡片入槽点亮",
+      "category": "剪辑教程",
+      "tags": [
+        "剪辑教程",
+        "安装剪辑 Skill、接入插件、接通工作流"
+      ],
+      "principle": "能力卡滑入空槽，接点依次亮起，最后确认启用",
+      "recipe": "references/ai-editing-cues.md#th-031",
+      "preview": "demos/TH-031-preview.mp4",
+      "editable_example": "examples/weekly/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-031"
+    },
+    {
+      "id": "TH-032",
+      "name": "原文摘条放大",
+      "category": "剪辑教程",
+      "tags": [
+        "剪辑教程",
+        "规则、设置、提示词、参数或文档证据"
+      ],
+      "principle": "原页压暗，关键行独立放大，再标出句中限制条件",
+      "recipe": "references/ai-editing-cues.md#th-032",
+      "preview": "demos/TH-032-preview.mp4",
+      "editable_example": "examples/weekly/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-032"
+    },
+    {
+      "id": "TH-033",
+      "name": "总数浮现与标签围合",
+      "category": "剪辑教程",
+      "tags": [
+        "剪辑教程",
+        "片头报总量、概览步骤或素材分类"
+      ],
+      "principle": "总数先出现，短标签错时围在四周，再收回主数字",
+      "recipe": "references/ai-editing-cues.md#th-033",
+      "preview": "demos/TH-033-preview.mp4",
+      "editable_example": "examples/weekly/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-033"
+    },
+    {
+      "id": "TH-034",
+      "name": "画面分层拆解",
+      "category": "剪辑教程",
+      "tags": [
+        "剪辑教程",
+        "解释视频包装、产品合成或图层关系"
+      ],
+      "principle": "同一画面分开为底图、主体、标题三层，逐层标注后合回",
+      "recipe": "references/ai-editing-cues.md#th-034",
+      "preview": "demos/TH-034-preview.mp4",
+      "editable_example": "examples/weekly/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-034"
+    },
+    {
+      "id": "TH-035",
+      "name": "成片反拉进时间线",
+      "category": "剪辑教程",
+      "tags": [
+        "剪辑教程",
+        "先看效果再讲做法、从成片转入剪辑教程"
+      ],
+      "principle": "同一帧缩入预览窗，显出轨道和关键帧，再推回成片",
+      "recipe": "references/ai-editing-cues.md#th-035",
+      "preview": "demos/TH-035-preview.mp4",
+      "editable_example": "examples/weekly/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-035"
+    },
+    {
+      "id": "TH-036",
+      "name": "删词与波形同步收拢",
+      "category": "剪辑教程",
+      "tags": [
+        "剪辑教程",
+        "自动粗剪、去口癖、解释静音删减"
+      ],
+      "principle": "口头禅和对应波形同时标出，删去后两侧片段同步合拢",
+      "recipe": "references/ai-editing-cues.md#th-036",
+      "preview": "demos/TH-036-preview.mp4",
+      "editable_example": "examples/weekly/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-036"
+    },
+    {
+      "id": "TH-037",
+      "name": "截图上墙",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "后台反馈、聊天记录、评论举证"
+      ],
+      "principle": "先贴头顶的横向消息，再沿肩线补两侧截图",
+      "recipe": "references/presenter-scenes.md#th-037",
+      "preview": "demos/TH-037-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-037",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-037"
+    },
+    {
+      "id": "TH-038",
+      "name": "身后图表",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "涨粉、趋势、阶段变化"
+      ],
+      "principle": "网格在身后出现，折线从左画到右，末端亮起并补结论",
+      "recipe": "references/presenter-scenes.md#th-038",
+      "preview": "demos/TH-038-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-038",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-038"
+    },
+    {
+      "id": "TH-039",
+      "name": "走进界面",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "电脑教学、软件操作"
+      ],
+      "principle": "桌面界面从上方落到人物后面，文件缩略图逐个进入",
+      "recipe": "references/presenter-scenes.md#th-039",
+      "preview": "demos/TH-039-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-039",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-039"
+    },
+    {
+      "id": "TH-040",
+      "name": "手机样机",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "手机录屏、移动端功能展示"
+      ],
+      "principle": "手机从侧面滑入肩旁，带轻微倾角，屏幕内容独立播放",
+      "recipe": "references/presenter-scenes.md#th-040",
+      "preview": "demos/TH-040-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-040",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-040"
+    },
+    {
+      "id": "TH-041",
+      "name": "清单打勾",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "多步任务、确认进度"
+      ],
+      "principle": "同一清单依次勾选，计数和进度条随完成状态同步推进",
+      "recipe": "references/presenter-scenes.md#th-041",
+      "preview": "demos/TH-041-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-041",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-041"
+    },
+    {
+      "id": "TH-042",
+      "name": "标题贴墙",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "总结观点、回顾本期关键词"
+      ],
+      "principle": "短标题写在错落的小纸片上，逐行贴满头顶和两侧",
+      "recipe": "references/presenter-scenes.md#th-042",
+      "preview": "demos/TH-042-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-042",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-042"
+    },
+    {
+      "id": "TH-043",
+      "name": "手绘描边",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "吐槽、反问、讲故事"
+      ],
+      "principle": "白色手绘线沿主体轮廓生长，皇冠、气泡和符号分拍画出",
+      "recipe": "references/presenter-scenes.md#th-043",
+      "preview": "demos/TH-043-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-043",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-043"
+    },
+    {
+      "id": "TH-044",
+      "name": "剪纸拼贴",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "日常故事、案例引入、节日主题"
+      ],
+      "principle": "主体带毛边白纸轮廓，纸底、邮票、星星与前景逐层拼入",
+      "recipe": "references/presenter-scenes.md#th-044",
+      "preview": "demos/TH-044-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-044",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-044"
+    },
+    {
+      "id": "TH-045",
+      "name": "一键换景",
+      "category": "人物与场景",
+      "tags": [
+        "人物与场景",
+        "背景杂乱、讲到案例切入新环境"
+      ],
+      "principle": "前景主体留在原位，背景从左到右擦换为干净工作区",
+      "recipe": "references/presenter-scenes.md#th-045",
+      "preview": "demos/TH-045-preview.mp4",
+      "editable_example": "examples/presenter/index.html#TH-045",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-045"
+    },
+    {
+      "id": "TH-046",
+      "name": "同轮廓匹配切",
+      "category": "连续动作与揭晓",
+      "tags": [
+        "连续动作与揭晓",
+        "一句串起几个场景、产品细节或章节开场"
+      ],
+      "principle": "画面更换时，圆弧、斜线或物体边缘落在同一位置",
+      "recipe": "references/continuity.md#th-046",
+      "preview": "demos/TH-046-preview.mp4",
+      "editable_example": "examples/continuity/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-046"
+    },
+    {
+      "id": "TH-047",
+      "name": "按钮展开成结果卡",
+      "category": "连续动作与揭晓",
+      "tags": [
+        "连续动作与揭晓",
+        "讲搜索、生成、参数改变界面形态"
+      ],
+      "principle": "短按钮先横向展开为输入框，再向上下撑开为内容卡",
+      "recipe": "references/continuity.md#th-047",
+      "preview": "demos/TH-047-preview.mp4",
+      "editable_example": "examples/continuity/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-047"
+    },
+    {
+      "id": "TH-048",
+      "name": "单帧叠成序列再播放",
+      "category": "连续动作与揭晓",
+      "tags": [
+        "连续动作与揭晓",
+        "解释帧率、延时、动作分解和逐张合成"
+      ],
+      "principle": "一张静帧逐张叠出时间顺序，收回同一画框后连续播放",
+      "recipe": "references/continuity.md#th-048",
+      "preview": "demos/TH-048-preview.mp4",
+      "editable_example": "examples/continuity/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-048"
+    },
+    {
+      "id": "TH-049",
+      "name": "A/B 盲测揭晓",
+      "category": "连续动作与揭晓",
+      "tags": [
+        "连续动作与揭晓",
+        "比较降噪、修图、模型输出或商品实测"
+      ],
+      "principle": "两项先隐去身份，给出判断时间，原位揭晓并指出区别",
+      "recipe": "references/continuity.md#th-049",
+      "preview": "demos/TH-049-preview.mp4",
+      "editable_example": "examples/continuity/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-049"
+    },
+    {
+      "id": "TH-050",
+      "name": "分镜卡依次落轨",
+      "category": "连续动作与揭晓",
+      "tags": [
+        "连续动作与揭晓",
+        "讲自动粗剪、补画面、素材如何编成一条片"
+      ],
+      "principle": "一张参考画面拆出多段，镜头卡与时间线片段一一对应，播放头走过当前段",
+      "recipe": "references/continuity.md#th-050",
+      "preview": "demos/TH-050-preview.mp4",
+      "editable_example": "examples/continuity/render.py",
+      "demo_aspect_ratio": "16:9",
+      "demo_status": "horizontal-single-example",
+      "variant_note": null,
+      "offline_example": "examples/index.html#TH-050"
     }
   ]
 }

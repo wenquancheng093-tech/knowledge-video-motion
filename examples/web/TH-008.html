@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script src="motion.js"></script></head><body>
+  <style>
+    #root[data-composition-id="th-008"] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; background: #102236; color: #162c3b; }
+    #root[data-composition-id="th-008"] * { box-sizing: border-box; }
+    #root[data-composition-id="th-008"] .clip { position: absolute; inset: 0; overflow: hidden; }
+    .th8-ui-stage { background: #0e2133; }
+    .th8-window { position: absolute; left: 70px; top: 57px; width: 1140px; height: 606px; background: #fafdfc; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 52px #0006; }
+    .th8-chrome { height: 57px; background: #edf3f2; border-bottom: 2px solid #dce6e5; display: flex; gap: 10px; align-items: center; padding: 0 25px; }
+    .th8-chrome i { width: 14px; height: 14px; border-radius: 50%; background: #a8bdb9; }
+    .th8-chrome i:first-child { background: #e7968a; } .th8-chrome i:nth-child(2) { background: #ecc46d; }
+    .th8-side { position: absolute; left: 0; top: 57px; bottom: 0; width: 220px; background: #f2f7f6; border-right: 2px solid #dce7e4; padding: 37px 29px; }
+    .th8-side strong { display: block; font-size: 31px; margin-bottom: 54px; }
+    .th8-side span { display: block; font-size: 25px; color: #5f7378; padding: 14px 0; }
+    .th8-side span:nth-child(3) { color: #007e79; font-weight: 800; }
+    .th8-main { position: absolute; left: 272px; right: 54px; top: 106px; }
+    .th8-main h1 { margin: 0 0 40px; font-size: 43px; }
+    .th8-row { height: 93px; border: 2px solid #dce9e5; border-radius: 16px; padding: 21px 25px; margin-bottom: 21px; font-size: 28px; font-weight: 700; background: #fff; }
+    .th8-row .toggle-small { float: right; width: 71px; height: 38px; border-radius: 20px; background: #b9c9c8; padding: 5px; }
+    .th8-row .toggle-small i { display: block; width: 28px; height: 28px; border-radius: 50%; background: #fff; }
+    .th8-full-target { outline: 5px solid #f6bc2d; outline-offset: 3px; }
+    .th8-close { background: #f7faf9; }
+    .th8-close .th8-close-window { position: absolute; left: 72px; top: 56px; width: 1136px; height: 608px; border-radius: 25px; border: 2px solid #dce6e4; background: #fff; box-shadow: 0 20px 50px #10333b20; }
+    .th8-close h1 { position: absolute; left: 135px; top: 95px; margin: 0; font-size: 53px; }
+    .th8-close-rule { position: absolute; left: 135px; right: 135px; top: 190px; height: 2px; background: #dbe6e4; }
+    .th8-close-row { position: absolute; left: 135px; top: 250px; width: 1010px; height: 235px; border-radius: 27px; border: 4px solid #efbf43; background: #fffaf0; padding: 39px 51px; }
+    .th8-close-row .title { font-size: 53px; font-weight: 850; margin-bottom: 22px; }
+    .th8-close-row .desc { color: #5e7071; font-size: 31px; }
+    .th8-toggle { position: absolute; right: 48px; top: 72px; width: 121px; height: 66px; border-radius: 36px; background: #9eafad; padding: 6px; }
+    .th8-toggle-knob { display: block; width: 54px; height: 54px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px #0003; }
+    .th8-arrow { position: absolute; right: 166px; top: 113px; width: 165px; height: 148px; overflow: visible; }
+    .th8-arrow path { fill: none; stroke: #e8a817; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    .th8-cursor { position: absolute; left: 720px; top: 540px; width: 58px; height: 75px; filter: drop-shadow(2px 4px 2px #0005); }
+    .th8-confirm { position: absolute; left: 135px; bottom: 57px; padding: 17px 27px; border-radius: 14px; background: #dff4eb; color: #176b50; font-size: 29px; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="th-008" data-width="1280" data-height="720" data-duration="4.9">
+    <section id="th8-full" class="clip th8-ui-stage" data-start="0" data-duration="1.55" data-track-index="0">
+      <div class="th8-window"><div class="th8-chrome"><i></i><i></i><i></i></div><div class="th8-side"><strong>工作台</strong><span>通用</span><span>项目</span><span>协作</span></div>
+        <div class="th8-main"><h1>项目设置</h1><div class="th8-row">项目名称</div><div class="th8-row th8-full-target" id="th8-full-target">自动保存 <div class="toggle-small"><i></i></div></div><div class="th8-row">导出格式</div></div>
+      </div>
+    </section>
+    <section id="th8-close" class="clip th8-close" data-start="1.55" data-duration="3.35" data-track-index="0">
+      <div class="th8-close-window"></div><h1>项目设置</h1><div class="th8-close-rule"></div>
+      <div class="th8-close-row"><div class="title">自动保存</div><div class="desc">每 5 分钟保存一次</div><div class="th8-toggle" id="th8-toggle"><i class="th8-toggle-knob" id="th8-knob"></i></div></div>
+      <svg class="th8-arrow" id="th8-arrow" viewBox="0 0 165 148"><path id="th8-arrow-line" data-layout-ignore d="M9 12 C70 2 134 25 126 106 M105 87 L126 106 L146 84" /></svg>
+      <svg class="th8-cursor" id="th8-cursor" viewBox="0 0 58 75"><path d="M7 5 L7 58 L21 45 L32 70 L43 64 L31 40 L51 39 Z" fill="#0e2233" stroke="#fff" stroke-width="4" /></svg>
+      <div class="th8-confirm" id="th8-confirm">已开启</div>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const tl = clipMotion.timeline({ paused: true });
+      tl.fromTo('#th8-full-target', { outlineColor: '#f6bc2d00' }, { outlineColor: '#f6bc2d', duration: .25 }, .92);
+      tl.fromTo('#th8-arrow-line', { strokeDasharray: 265, strokeDashoffset: 265 }, { strokeDashoffset: 0, duration: .43, ease: 'power2.out' }, 1.62);
+      tl.fromTo('#th8-cursor', { x: 0, y: 0, opacity: 0 }, { x: 305, y: -210, opacity: 1, duration: .55, ease: 'power2.inOut' }, 1.78);
+      tl.to('#th8-cursor', { scale: .82, duration: .10, ease: 'power1.inOut' }, 2.40);
+      tl.to('#th8-cursor', { scale: 1, duration: .10, ease: 'power1.inOut' }, 2.50);
+      tl.to('#th8-toggle', { backgroundColor: '#23b79a', duration: .20 }, 2.47);
+      tl.to('#th8-knob', { x: 55, duration: .20, ease: 'power2.out' }, 2.47);
+      tl.fromTo('#th8-confirm', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .32, ease: 'power3.out' }, 2.82);
+      window.__timelines['th-008'] = tl;
+    })();
+  </script>
+</body></html>

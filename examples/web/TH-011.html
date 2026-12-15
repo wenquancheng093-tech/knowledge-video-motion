@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>进度点换页</title>
+<style>*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%}body{background:#16271f}svg{width:100%;height:100%;display:block;font-family:system-ui,sans-serif}</style><script src="motion.js"></script></head>
+<body><main id="root" data-composition-id="TH-011" data-start="0" data-duration="4" data-width="1280" data-height="720" data-fps="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="进度点换页">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f3e9" />
+<text x="75" y="115" fill="#18382e" font-size="55" font-weight="600" text-anchor="start" >资料归档</text><g id="old">
+<rect x="76" y="265" width="1128" height="236" rx="22" fill="#fffef5" /><text x="116" y="335" fill="#18382e" font-size="39" font-weight="600" text-anchor="start" >收集</text><text x="116" y="392" fill="#486554" font-size="29" font-weight="450" text-anchor="start" >录音和手写笔记放入同一项目。</text>
+</g>
+<g id="new">
+<rect x="76" y="265" width="1128" height="236" rx="22" fill="#fffef5" /><text x="116" y="335" fill="#18382e" font-size="39" font-weight="600" text-anchor="start" >核对</text><text x="116" y="392" fill="#486554" font-size="29" font-weight="450" text-anchor="start" >回到原句，确认具体含义。</text>
+</g>
+<circle cx="94" cy="202" r="10" fill="#bccac2"/><circle cx="142" cy="202" r="10" fill="#bccac2"/><circle cx="190" cy="202" r="10" fill="#bccac2"/><circle id="dot" cx="94" cy="202" r="13" fill="#24714e"/>
+</svg></main>
+<script>
+const timeline = clipMotion.timeline({paused:true});
+timeline.to("#old", {opacity:0,duration:.18}, 1.65);
+timeline.from("#new", {opacity:0,y:14,duration:.32,ease:"power2.out"}, 1.85);
+timeline.to("#dot",{x:48,duration:.30},1.72);
+timeline.to({}, {duration:0.01}, 3.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["TH-011"] = timeline;
+if (location.protocol === 'file:') {
+  timeline.play();
+  document.addEventListener('click', () => timeline.restart());
+}
+</script></body></html>

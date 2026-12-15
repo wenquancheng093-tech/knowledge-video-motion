@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>界面上叠结论</title>
+<style>*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%}body{background:#16271f}svg{width:100%;height:100%;display:block;font-family:system-ui,sans-serif}</style><script src="motion.js"></script></head>
+<body><main id="root" data-composition-id="TH-015" data-start="0" data-duration="4" data-width="1280" data-height="720" data-fps="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="界面上叠结论">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f3e9" />
+<text x="75" y="115" fill="#18382e" font-size="55" font-weight="600" text-anchor="start" >导入记录</text><rect x="76" y="142" width="1128" height="435" rx="24" fill="#fffef5" /><rect x="76" y="142" width="1128" height="70" rx="20" fill="#d8e6dc" /><text x="113" y="190" fill="#18382e" font-size="30" font-weight="600" text-anchor="start" >资料工作台</text><text x="118" y="302" fill="#18382e" font-size="34" font-weight="600" text-anchor="start" >已导入</text><text x="118" y="420" fill="#18382e" font-size="75" font-weight="600" text-anchor="start" >37 条对话</text><text x="128" y="497" fill="#18382e" font-size="31" font-weight="600" text-anchor="start" >备份记录：37 条对话</text><g id="result">
+<rect x="665" y="309" width="494" height="118" rx="22" fill="#193c35" /><text x="708" y="386" fill="#fffef5" font-size="42" font-weight="600" text-anchor="start" >数量与备份一致</text>
+</g>
+
+</svg></main>
+<script>
+const timeline = clipMotion.timeline({paused:true});
+timeline.from("#result", {opacity:0,y:14,duration:.32,ease:"power2.out"}, 1.76);
+
+timeline.to({}, {duration:0.01}, 3.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["TH-015"] = timeline;
+if (location.protocol === 'file:') {
+  timeline.play();
+  document.addEventListener('click', () => timeline.restart());
+}
+</script></body></html>

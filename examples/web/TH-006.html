@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页内条件递进</title>
+<style>*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%}body{background:#16271f}svg{width:100%;height:100%;display:block;font-family:system-ui,sans-serif}</style><script src="motion.js"></script></head>
+<body><main id="root" data-composition-id="TH-006" data-start="0" data-duration="4" data-width="1280" data-height="720" data-fps="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="页内条件递进">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f3e9" />
+<text x="75" y="115" fill="#18382e" font-size="55" font-weight="600" text-anchor="start" >一条可用的引用</text><text x="80" y="183" fill="#65776b" font-size="32" font-weight="600" text-anchor="start" >归档前，核对三项</text><g id="row0">
+<rect x="78" y="237" width="1124" height="90" rx="12" fill="#fffef5" /><rect x="102" y="261" width="42" height="42" rx="21" fill="#cde9bc" /><text x="113" y="292" fill="#18382e" font-size="24" font-weight="600" text-anchor="start" >✓</text><text x="178" y="298" fill="#18382e" font-size="38" font-weight="600" text-anchor="start" >能找到原始记录</text>
+</g>
+<g id="row1">
+<rect x="78" y="351" width="1124" height="90" rx="12" fill="#fffef5" /><rect x="102" y="375" width="42" height="42" rx="21" fill="#cde9bc" /><text x="113" y="406" fill="#18382e" font-size="24" font-weight="600" text-anchor="start" >✓</text><text x="178" y="412" fill="#18382e" font-size="38" font-weight="600" text-anchor="start" >保留了完整语境</text>
+</g>
+<g id="row2">
+<rect x="78" y="465" width="1124" height="90" rx="12" fill="#fffef5" /><rect x="102" y="489" width="42" height="42" rx="21" fill="#cde9bc" /><text x="113" y="520" fill="#18382e" font-size="24" font-weight="600" text-anchor="start" >✓</text><text x="178" y="526" fill="#18382e" font-size="38" font-weight="600" text-anchor="start" >标出了具体时间</text>
+</g>
+
+</svg></main>
+<script>
+const timeline = clipMotion.timeline({paused:true});
+timeline.from("#row0", {opacity:0,y:14,duration:.32,ease:"power2.out"}, 0.12);
+timeline.from("#row1", {opacity:0,y:14,duration:.32,ease:"power2.out"}, 1.08);
+timeline.from("#row2", {opacity:0,y:14,duration:.32,ease:"power2.out"}, 2.04);
+
+timeline.to({}, {duration:0.01}, 3.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["TH-006"] = timeline;
+if (location.protocol === 'file:') {
+  timeline.play();
+  document.addEventListener('click', () => timeline.restart());
+}
+</script></body></html>

@@ -1,5 +1,20 @@
 # 可编辑案例
 
+[本地浏览全部 83 例](index.html) · [全部源码与场景](../references/effects-index.md) · [按编号看 MP4](../动效选用目录.md) · [离线编辑和渲染](../references/local-use.md)
+
+下载后双击 index.html 即可浏览。网页和人物示例直接用浏览器播放，Python 案例可先看内置 MP4。TH-049 需要点开声音试听。
+
+## 23 个 FX 原版工程
+
+如果需要在 HyperFrames 中继续编辑，在本目录运行以下命令，以商品卡展开为例。
+
+~~~sh
+npm install
+cd FX-010
+npx --yes hyperframes@0.8.152 check
+npx --yes hyperframes@0.8.152 render
+~~~
+
 每个 FX 目录是独立的 HyperFrames HTML 工程；MP4 预览已提供，编辑动画前在本目录运行 `npm install` 准备 GSAP。工程默认使用系统中文字体；预览由制作环境渲染，换字体或文案后需重新检查排版。
 
 | 编号 | 预览 | 修改工程 | 说明 |

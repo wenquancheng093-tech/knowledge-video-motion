@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>骨架分区填充</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#18191d;color:#191a1c;font-family:"PingFang SC",system-ui,sans-serif}
+main{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;transform:translate(-50%,-50%) scale(var(--fit,1));background:#f4f1e6}
+h1,h2,p{margin:0}h1{font-size:64px;letter-spacing:-.035em}h2{font-size:44px}p{font-size:27px}
+.card{position:absolute;display:grid;place-content:center;text-align:center;gap:20px;border-radius:22px;box-shadow:0 12px 22px #00000025}
+.speaker,.dial,.headset{display:block;position:relative;margin:auto}
+.speaker{width:102px;height:154px;background:radial-gradient(circle at 50% 65%,#afb0b4 0 19%,#23252b 20% 28%,transparent 29%),radial-gradient(circle at 50% 24%,#b5b7bb 0 8%,#26282c 9% 14%,transparent 15%),#696b71;border-radius:16px;box-shadow:inset -9px 0 #414247}
+.dial{width:104px;height:126px;border-radius:28px;background:radial-gradient(circle at center,#f9c677 0 7%,transparent 8%),conic-gradient(from 230deg,#253b48 0 35%,#e69653 36% 75%,#253b48 76%);border:9px solid #4b5355;box-shadow:0 -30px 0 -10px #bd834b,0 30px 0 -10px #bd834b}
+.headset{width:130px;height:142px;border:15px solid #534771;border-bottom-color:transparent;border-radius:65px 65px 45px 45px}
+.headset:before,.headset:after{content:'';position:absolute;top:62px;width:31px;height:57px;border-radius:15px;background:#7c6a9a}.headset:before{left:-17px}.headset:after{right:-17px}
+
+main{padding:54px 80px;background:#fafafa}header{margin-bottom:28px}h1{font-size:57px}
+.grid{height:465px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:18px}.slot{border-radius:20px;overflow:hidden;position:relative;background:repeating-linear-gradient(120deg,#e2e2e5 0 10px,#e8e8ea 10px 20px)}.slot:first-child{grid-row:span 2}.content{height:100%;padding:32px;background:#f0f0f2;display:flex;justify-content:space-between;align-items:center}.hero{display:grid;text-align:center;place-content:center;gap:40px;background:#dce4f7}.content strong{font-size:48px}.content p{color:#484c58}.hero .speaker{transform:scale(1.16)}.hero h2{margin-top:8px}
+</style><script src="motion.js"></script></head>
+<body><main data-composition-id="TH-019" data-start="0" data-width="1280" data-height="720" data-duration="4.8" data-fps="30"><header><h1>桌面音箱</h1></header><div class="grid"><div class="slot"><div class="content hero"><i class="speaker"></i><h2>产品概览</h2></div></div><div class="slot"><div class="content"><p>连接方式</p><strong>蓝牙</strong></div></div><div class="slot"><div class="content"><p>供电方式</p><strong>USB-C</strong></div></div></div></main>
+<script>
+function fit() { document.documentElement.style.setProperty('--fit', Math.min(innerWidth/1280, innerHeight/720)); }
+fit(); addEventListener('resize',fit);
+const tl = clipMotion.timeline({paused:true});
+
+tl.from('.content',{opacity:0,y:16,duration:.42,stagger:.63,ease:'power2.out'},.75);
+
+tl.to({}, {duration:.01}, 4.79);
+window.__timelines = {'TH-019':tl};
+tl.play(); document.addEventListener('click',()=>tl.restart());
+</script></body></html>

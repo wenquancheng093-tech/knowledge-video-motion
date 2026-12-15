@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>并列卡逐项聚焦</title>
+<style>*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%}body{background:#16271f}svg{width:100%;height:100%;display:block;font-family:system-ui,sans-serif}</style><script src="motion.js"></script></head>
+<body><main id="root" data-composition-id="TH-004" data-start="0" data-duration="4" data-width="1280" data-height="720" data-fps="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="并列卡逐项聚焦">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#edf1e6" />
+<text x="62" y="137" fill="#18382e" font-size="66" font-weight="600" text-anchor="start" >选云盘，看哪一项？</text><g id="card0"><rect x="62" y="244" width="370" height="260" rx="22" fill="#ffffff" /><rect x="62" y="244" width="370" height="260" rx="22" fill="#caedb8" id="focus0" opacity="0"/><text x="94" y="327" fill="#18382e" font-size="50" font-weight="600" text-anchor="start" >容量</text><text x="94" y="392" fill="#3f574a" font-size="33" font-weight="450" text-anchor="start" >存得下多少</text></g>
+<g id="card1"><rect x="454" y="244" width="370" height="260" rx="22" fill="#ffffff" /><rect x="454" y="244" width="370" height="260" rx="22" fill="#caedb8" id="focus1" opacity="0"/><text x="486" y="327" fill="#18382e" font-size="50" font-weight="600" text-anchor="start" >同步</text><text x="486" y="392" fill="#3f574a" font-size="33" font-weight="450" text-anchor="start" >改完多久可见</text></g>
+<g id="card2"><rect x="846" y="244" width="370" height="260" rx="22" fill="#ffffff" /><rect x="846" y="244" width="370" height="260" rx="22" fill="#caedb8" id="focus2" opacity="0"/><text x="878" y="327" fill="#18382e" font-size="50" font-weight="600" text-anchor="start" >分享</text><text x="878" y="392" fill="#3f574a" font-size="33" font-weight="450" text-anchor="start" >谁能打开</text></g>
+
+</svg></main>
+<script>
+const timeline = clipMotion.timeline({paused:true});
+timeline.from("#card0", {y:16, duration:.32, ease:"power2.out"}, 0.1);
+timeline.to("#focus0", {opacity:1, duration:.2}, 0.3);
+timeline.to("#focus0", {opacity:0, duration:.2}, 1.4);
+timeline.from("#card1", {y:16, duration:.32, ease:"power2.out"}, 0.19);
+timeline.to("#focus1", {opacity:1, duration:.2}, 1.4000000000000001);
+timeline.to("#focus1", {opacity:0, duration:.2}, 2.5);
+timeline.from("#card2", {y:16, duration:.32, ease:"power2.out"}, 0.28);
+timeline.to("#focus2", {opacity:1, duration:.2}, 2.5);
+timeline.to({}, {duration:0.01}, 3.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["TH-004"] = timeline;
+if (location.protocol === 'file:') {
+  timeline.play();
+  document.addEventListener('click', () => timeline.restart());
+}
+</script></body></html>

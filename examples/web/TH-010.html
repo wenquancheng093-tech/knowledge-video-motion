@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白板关系累积</title>
+<style>*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%}body{background:#16271f}svg{width:100%;height:100%;display:block;font-family:system-ui,sans-serif}</style><script src="motion.js"></script></head>
+<body><main id="root" data-composition-id="TH-010" data-start="0" data-duration="4" data-width="1280" data-height="720" data-fps="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="白板关系累积">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f8f6eb" />
+<text x="85" y="132" fill="#18382e" font-size="65" font-weight="600" text-anchor="start" >为什么要留原稿？</text><text x="105" y="332" fill="#18382e" font-size="53" font-weight="600" text-anchor="start" >改写稿</text><path id="ring" pathLength="1" d="M75 296 Q98 227 203 241 Q327 245 329 307 Q328 368 200 367 Q64 370 75 296" fill="none" stroke="#267466" stroke-width="6" stroke-dasharray="1" /><path id="line" pathLength="1" d="M344 308 Q467 278 552 311 l-19 -16 m19 16 l-22 10" fill="none" stroke="#243a32" stroke-width="5" stroke-dasharray="1"/><g id="original"><text x="585" y="330" fill="#18382e" font-size="56" font-weight="600" text-anchor="start" >原始记录</text><text x="582" y="408" fill="#547061" font-size="34" font-weight="450" text-anchor="start" >回到原句核对</text></g><g id="note"><rect x="88" y="487" width="1080" height="122" rx="18" fill="#e0ecd7" /><text x="127" y="566" fill="#18382e" font-size="47" font-weight="600" text-anchor="start" >保留原文，判断才有依据。</text></g>
+</svg></main>
+<script>
+const timeline = clipMotion.timeline({paused:true});
+timeline.from("#ring", {strokeDashoffset:1, duration:.64}, .38);
+timeline.from("#line", {strokeDashoffset:1, duration:.54}, 1.12);
+timeline.from("#original", {opacity:0, duration:.30}, 1.60);
+timeline.from("#note", {opacity:0, y:14, duration:.38}, 2.58);
+timeline.to({}, {duration:0.01}, 3.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["TH-010"] = timeline;
+if (location.protocol === 'file:') {
+  timeline.play();
+  document.addEventListener('click', () => timeline.restart());
+}
+</script></body></html>

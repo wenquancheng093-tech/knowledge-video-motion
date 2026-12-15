@@ -4,3 +4,9 @@
 examples/FX-*/assets/gsap.min.js
 **/renders/
 *.log
+
+**/__pycache__/
+*.pyc
+examples/presenter/rendered/
+examples/presenter/all-scenes/
+examples/presenter/copy.json

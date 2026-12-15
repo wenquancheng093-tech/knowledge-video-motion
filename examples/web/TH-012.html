@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卡片页退场再入</title>
+<style>*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%}body{background:#16271f}svg{width:100%;height:100%;display:block;font-family:system-ui,sans-serif}</style><script src="motion.js"></script></head>
+<body><main id="root" data-composition-id="TH-012" data-start="0" data-duration="4" data-width="1280" data-height="720" data-fps="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="卡片页退场再入">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f3e9" />
+<g id="old">
+<text x="75" y="115" fill="#18382e" font-size="55" font-weight="600" text-anchor="start" >采集素材</text><g id="old0">
+<rect x="75" y="241" width="552" height="207" rx="22" fill="#fffef5" /><text x="115" y="311" fill="#18382e" font-size="39" font-weight="600" text-anchor="start" >音频</text><text x="115" y="368" fill="#486554" font-size="29" font-weight="450" text-anchor="start" >保存原始录音</text>
+</g>
+<g id="old1">
+<rect x="654" y="241" width="552" height="207" rx="22" fill="#fffef5" /><text x="694" y="311" fill="#18382e" font-size="39" font-weight="600" text-anchor="start" >笔记</text><text x="694" y="368" fill="#486554" font-size="29" font-weight="450" text-anchor="start" >标出时间位置</text>
+</g>
+
+</g>
+<g id="new">
+<text x="75" y="115" fill="#18382e" font-size="55" font-weight="600" text-anchor="start" >整理资料</text><g id="new0">
+<rect x="75" y="241" width="552" height="207" rx="22" fill="#fffef5" /><text x="115" y="311" fill="#18382e" font-size="39" font-weight="600" text-anchor="start" >观点</text><text x="115" y="368" fill="#486554" font-size="29" font-weight="450" text-anchor="start" >提取核心判断</text>
+</g>
+<g id="new1">
+<rect x="654" y="241" width="552" height="207" rx="22" fill="#fffef5" /><text x="694" y="311" fill="#18382e" font-size="39" font-weight="600" text-anchor="start" >证据</text><text x="694" y="368" fill="#486554" font-size="29" font-weight="450" text-anchor="start" >关联原始内容</text>
+</g>
+
+</g>
+
+</svg></main>
+<script>
+const timeline = clipMotion.timeline({paused:true});
+timeline.to("#old", {opacity:0,duration:.18}, 1.52);
+timeline.from("#new", {opacity:0,y:0,duration:.32,ease:"power2.out"}, 1.88);
+timeline.from("#new0", {opacity:0,y:14,duration:.32,ease:"power2.out"}, 1.95);
+timeline.from("#new1", {opacity:0,y:14,duration:.32,ease:"power2.out"}, 2.3);
+
+timeline.to({}, {duration:0.01}, 3.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["TH-012"] = timeline;
+if (location.protocol === 'file:') {
+  timeline.play();
+  document.addEventListener('click', () => timeline.restart());
+}
+</script></body></html>

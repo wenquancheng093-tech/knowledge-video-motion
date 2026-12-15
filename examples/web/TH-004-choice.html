@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>选项逐行反白锁定</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#141519;font-family:"PingFang SC",system-ui,sans-serif}
+main{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit));background:#17191e;color:#f7f7f9;overflow:hidden}
+h1,p{margin:0}
+
+main{padding:102px 125px}h1{font-size:55px;line-height:1.5;margin-bottom:29px}ul{margin:0;padding:0;list-style:none}li{width:660px;height:104px;padding:12px 32px;font-size:48px;line-height:80px;font-weight:650}li small{font:500 32px/1 system-ui;margin-right:32px}.list{position:relative}.selected{position:absolute;inset:0 auto auto 0;color:#141519;background:#f5f4f1;clip-path:inset(0 0 208px 0)}.locked{position:absolute;top:208px;opacity:0;color:white;background:#a52339}
+</style><script src="motion.js"></script></head>
+<body><main data-composition-id="TH-004-choice" data-start="0" data-duration="4.8" data-width="1280" data-height="720" data-fps="30"><h1>选工具，你最看重哪项？</h1><div class="list"><ul id="options"><li><small>A</small>功能数量</li><li><small>B</small>界面设计</li><li><small>C</small>用着顺手</li></ul></div></main>
+<script>
+function fit(){document.documentElement.style.setProperty('--fit',Math.min(innerWidth/1280,innerHeight/720));}
+fit();addEventListener('resize',fit);
+const tl=clipMotion.timeline({paused:true});
+
+const list=document.querySelector('.list'), options=document.querySelector('#options');
+const selected=options.cloneNode(true); selected.removeAttribute('id'); selected.className='selected';selected.ariaHidden='true';list.append(selected);
+const lock=document.createElement('ul');lock.className='locked';lock.ariaHidden='true';lock.append(options.lastElementChild.cloneNode(true));list.append(lock);
+tl.to(selected,{clipPath:'inset(104px 0 104px 0)',duration:.23},.85);
+tl.to(selected,{clipPath:'inset(208px 0 0px 0)',duration:.23},1.74);
+tl.to(lock,{opacity:1,duration:.22},2.75);
+
+tl.to({},{duration:.01},4.79);
+window.__timelines={'TH-004-choice':tl};tl.play();document.addEventListener('click',()=>tl.restart());
+</script></body></html>

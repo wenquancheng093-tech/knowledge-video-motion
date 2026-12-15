@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script src="motion.js"></script></head><body>
+  <style>
+    #root[data-composition-id="th-001"] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: #eef8ff; background: #0b1828; }
+    #root[data-composition-id="th-001"] * { box-sizing: border-box; }
+    #root[data-composition-id="th-001"] .clip { position: absolute; inset: 0; overflow: hidden; }
+    .th1-talk { background: radial-gradient(circle at 76% 35%, #2e6c80 0%, #193047 28%, #0a1829 68%); }
+    .th1-talk::before { content: ""; position: absolute; width: 660px; height: 660px; border: 1px solid #498d9e55; border-radius: 50%; right: 26px; top: 50px; }
+    .th1-talk-copy { position: absolute; left: 88px; top: 177px; width: 610px; }
+    .th1-talk-copy h1 { margin: 0; font-size: 69px; line-height: 1.22; letter-spacing: -0.035em; font-weight: 800; }
+    .th1-talk-copy h1 span { display: block; }
+    .th1-talk-copy h1 span:last-child { color: #72e7d4; }
+    .th1-talk-copy .th1-under { width: 192px; height: 8px; border-radius: 10px; background: #72e7d4; margin-top: 38px; }
+    .th1-talk-person { position: absolute; right: 92px; bottom: 0; width: 408px; height: 590px; overflow: hidden; border-radius: 210px 210px 0 0; border: 3px solid #6bd6d344; background: linear-gradient(#1f4f64,#0f2639); box-shadow: 0 0 70px #43d0ca33; }
+    .th1-evidence { background: #0c1a29; }
+    .th1-evidence::before { content: ""; position: absolute; inset: 0; opacity: .25; background-image: radial-gradient(#75a3ad 1px, transparent 1px); background-size: 27px 27px; }
+    .th1-pip { position: absolute; left: 44px; bottom: 54px; width: 206px; height: 276px; overflow: hidden; border-radius: 22px; background: linear-gradient(#1e5364,#102638); border: 2px solid #72e7d4; box-shadow: 0 18px 38px #0007; }
+    .th1-chart { position: absolute; left: 285px; top: 70px; width: 926px; height: 590px; background: #f6faf8; border-radius: 28px; color: #142d37; padding: 48px 58px; box-shadow: 0 24px 65px #0007; }
+    .th1-chart h2 { margin: 0; font-size: 48px; font-weight: 800; letter-spacing: -.03em; }
+    .th1-chart .th1-chart-line { width: 100%; height: 2px; margin-top: 27px; background: #d7e2e1; }
+    .th1-bars { position: absolute; left: 78px; right: 78px; bottom: 62px; height: 302px; display: flex; align-items: end; justify-content: space-around; gap: 40px; border-bottom: 3px solid #91aab1; }
+    .th1-bar-wrap { height: 100%; width: 190px; display: flex; flex-direction: column; justify-content: end; align-items: center; position: relative; }
+    .th1-bar { width: 120px; border-radius: 16px 16px 0 0; transform-origin: bottom; background: linear-gradient(0deg,#18b7a7,#78e6d0); }
+    .th1-bar.one { height: 142px; } .th1-bar.two { height: 242px; } .th1-bar.three { height: 191px; }
+    .th1-bar-label { position: absolute; top: calc(100% + 16px); white-space: nowrap; font-size: 24px; color: #435e67; font-weight: 700; }
+    .th1-face-art { position: absolute; inset: 0; }
+    .th1-face-art .aura { position: absolute; width: 82%; aspect-ratio: 1; left: 9%; top: 15%; border-radius: 50%; background: #63dad533; }
+    .th1-face-art .body { position: absolute; width: 82%; height: 45%; left: 9%; bottom: 0; border-radius: 45% 45% 0 0; background: #142b43; border: 3px solid #62c3cc55; }
+    .th1-face-art .neck { position: absolute; width: 16%; height: 13%; left: 42%; top: 55%; background: #d8a487; border-radius: 18px; }
+    .th1-face-art .head { position: absolute; width: 46%; height: 41%; left: 27%; top: 21%; border-radius: 45% 45% 48% 48%; background: #e9b79a; box-shadow: inset -12px -8px #d99c82; }
+    .th1-face-art .hair { position: absolute; width: 51%; height: 17%; left: 25%; top: 17%; border-radius: 50% 55% 30% 20%; background: #172538; }
+    .th1-face-art .eye { position: absolute; width: 3%; height: 2.2%; top: 42%; border-radius: 50%; background: #263142; }
+    .th1-face-art .eye.left { left: 43%; } .th1-face-art .eye.right { left: 55%; }
+  </style>
+  <div id="root" data-composition-id="th-001" data-width="1280" data-height="720" data-duration="4">
+    <section id="th1-talk" class="clip th1-talk" data-start="0" data-duration="1.5" data-track-index="0">
+      <div class="th1-talk-copy" id="th1-copy"><h1><span>好选题</span><span>先看数据</span></h1><div class="th1-under"></div></div>
+      <div class="th1-talk-person" id="th1-person"><div class="th1-face-art"><div class="aura"></div><div class="body"></div><div class="neck"></div><div class="head"></div><div class="hair"></div><div class="eye left"></div><div class="eye right"></div></div></div>
+    </section>
+    <section id="th1-evidence" class="clip th1-evidence" data-start="1.5" data-duration="2.5" data-track-index="0">
+      <div class="th1-pip" id="th1-pip"><div class="th1-face-art"><div class="aura"></div><div class="body"></div><div class="neck"></div><div class="head"></div><div class="hair"></div><div class="eye left"></div><div class="eye right"></div></div></div>
+      <div class="th1-chart" id="th1-chart"><h2>内容选题分析</h2><div class="th1-chart-line"></div><div class="th1-bars" data-layout-allow-overflow>
+        <div class="th1-bar-wrap"><div class="th1-bar one"></div><div class="th1-bar-label">教程</div></div>
+        <div class="th1-bar-wrap"><div class="th1-bar two"></div><div class="th1-bar-label">案例</div></div>
+        <div class="th1-bar-wrap"><div class="th1-bar three"></div><div class="th1-bar-label">测评</div></div>
+      </div></div>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const tl = clipMotion.timeline({ paused: true });
+      tl.fromTo('#th1-copy', { x: -36 }, { x: 0, duration: .42, ease: 'power3.out' }, .12);
+      tl.fromTo('#th1-person', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .55, ease: 'power3.out' }, .05);
+      tl.fromTo('#th1-chart', { opacity: 0, x: 54 }, { opacity: 1, x: 0, duration: .42, ease: 'power3.out' }, 1.5);
+      tl.fromTo('#th1-pip', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: .34, ease: 'power3.out' }, 1.72);
+      tl.fromTo('.th1-bar', { scaleY: 0 }, { scaleY: 1, duration: .63, stagger: .14, ease: 'power2.out' }, 2.02);
+      window.__timelines['th-001'] = tl;
+    })();
+  </script>
+</body></html>

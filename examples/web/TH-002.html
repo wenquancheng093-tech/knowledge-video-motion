@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同屏口播信息卡</title>
+<style>*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%}body{background:#16271f}svg{width:100%;height:100%;display:block;font-family:system-ui,sans-serif}</style><script src="motion.js"></script></head>
+<body><main id="root" data-composition-id="TH-002" data-start="0" data-duration="4" data-width="1280" data-height="720" data-fps="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="同屏口播信息卡">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f3e9" />
+<text x="75" y="115" fill="#18382e" font-size="55" font-weight="600" text-anchor="start" >怎样整理采访笔记？</text><rect x="75" y="172" width="364" height="374" rx="30" fill="#193c35" /><circle cx="257" cy="301" r="86" fill="#e7ae83"/><path d="M172 289 q-5 -102 85 -93 q83 2 84 72 q-55 -37 -98 -6 q-44 27 -71 27" fill="#222e32"/><circle cx="224" cy="303" r="4" fill="#222e32"/><circle cx="284" cy="303" r="4" fill="#222e32"/><path d="M244 341 q14 9 26 -2" fill="none" stroke="#975f48" stroke-width="4"/><path d="M135 545 q0 -152 122 -152 q122 0 122 152" fill="#43776a"/><g id="one">
+<rect x="482" y="220" width="715" height="237" rx="22" fill="#fffef5" /><text x="522" y="290" fill="#18382e" font-size="39" font-weight="600" text-anchor="start" >保留原话</text><text x="522" y="347" fill="#486554" font-size="29" font-weight="450" text-anchor="start" >给原始记录加上时间码。</text>
+</g>
+<g id="two">
+<rect x="482" y="220" width="715" height="237" rx="22" fill="#fffef5" /><text x="522" y="290" fill="#18382e" font-size="39" font-weight="600" text-anchor="start" >提取观点</text><text x="522" y="347" fill="#486554" font-size="29" font-weight="450" text-anchor="start" >每张卡只写一个判断。</text>
+</g>
+
+</svg></main>
+<script>
+const timeline = clipMotion.timeline({paused:true});
+timeline.to("#one", {opacity:0,duration:.18}, 1.8);
+timeline.from("#two", {opacity:0,y:14,duration:.32,ease:"power2.out"}, 2);
+
+timeline.to({}, {duration:0.01}, 3.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["TH-002"] = timeline;
+if (location.protocol === 'file:') {
+  timeline.play();
+  document.addEventListener('click', () => timeline.restart());
+}
+</script></body></html>

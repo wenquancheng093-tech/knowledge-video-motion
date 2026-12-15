@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口播动效选片台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#172136;font:15px/1.55 system-ui,"PingFang SC",sans-serif}
+main{max-width:1340px;margin:auto;padding:24px 4vw}h1{margin:0;letter-spacing:-1px;font-size:30px}header,.controls,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}header{margin-bottom:22px;border-bottom:1px solid #bfc5c9;padding:4px 0 14px}
+section{display:grid;grid-template-columns:214px 1fr;gap:28px}button,label.file{font:inherit;background:#fffefa;border:1px solid #e5e0d7;border-radius:9px;padding:7px 13px;color:inherit;cursor:pointer}button:hover,label.file:hover{background:#e5eaf1}button:focus-visible{outline:3px solid #ff9567}nav{display:flex;flex-direction:column;gap:4px;align-content:start}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid transparent;line-height:1.35}nav span{font:13px ui-monospace,monospace;color:#9e5b41}button.current,#play{background:#16253b;color:#fff}nav .current span{color:#ffb693}small{color:#686e77}h2{font-size:20px;margin:0}nav small{padding:7px 11px}
+canvas{width:100%;height:auto;aspect-ratio:16/9;background:#192534;border-radius:12px;display:block;margin:0 0 15px}.controls{justify-content:flex-start;flex-wrap:nowrap}.controls input{width:70px;flex:1;accent-color:#a84730}.controls output{font-variant-numeric:tabular-nums}.row{margin:18px 0 10px}.fields{display:flex;flex-wrap:wrap;gap:8px}
+input[type=text]{flex:1 1 160px;max-width:100%;width:180px;color:#16253b;background:#fffefa;border:1px solid #d9d2c7;padding:10px;font:inherit;border-radius:7px}
+#note{font-size:13px;line-height:1.6;color:#707583}a{color:#743e2c}#upload{display:none}
+@media(max-width:850px){main{padding:16px 4vw}section{display:flex;flex-direction:column;gap:10px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}nav button{font-size:12px;gap:4px;padding:6px}nav span{font-size:11px}nav small{display:none}header{margin-bottom:8px}h1{font-size:24px}.controls{gap:6px}.controls button{font-size:13px;padding:7px 10px}.controls output{font-size:12px}}
+</style>
+<main>
+<header><h1>口播动效选片台</h1><small>12 种画面 · 2 个片尾衔接　/　每段 3 秒</small></header>
+<section><nav aria-label="示范列表"></nav>
+<article>
+<canvas width="960" height="540" aria-label="当前动效预览"></canvas>
+<div class="controls"><button id="play">暂停</button><button id="repeat">重播</button><input id="seek" type="range" min="0" max="2.999" step="0.001" value="0" aria-label="预览时间"><output>0.00 秒</output><button id="next">下一条</button></div>
+<div class="row"><h2></h2><small id="code"></small></div>
+<div class="fields"></div>
+<div class="row">
+<label class="file" for="upload">换透明人物或商品图</label><input id="upload" type="file" accept="image/png,image/webp"><button id="reset">恢复当前示范</button><button id="store">保存文案</button>
+</div>
+<p id="note">文字可以直接改。替换的透明图只在当前页面预览，建议使用主体居中、含头肩的抠图。保存文案会下载全部场景的 JSON 配置。导出 MP4 的方法见配方页。</p>
+</article></section>
+</main>
+<script src="scenes.js"></script>
+<script>
+const $=s=>document.querySelector(s),nav=$('nav'),canvas=$('canvas'),player=$('#play'),seek=$('#seek'),out=$('output');
+const {recipes,draw,seconds}=window.motion;
+let n=0,t=0,playing=true,last=0,copy=recipes.map(v=>[...v.copy]);
+const buttons=recipes.map((r,i)=>{
+ if(i===0||i===12){let cap=document.createElement('small');cap.textContent=i?'片尾衔接':'口播与人物';nav.append(cap)}
+ const b=document.createElement('button'),num=document.createElement('span');
+ num.textContent=i<12?String(i+1).padStart(2,'0'):'+'+(i-11);b.append(num,document.createTextNode(r.name));nav.append(b);b.onclick=()=>choose(i);return b
+});
+function choose(i){
+ n=i;t=0;last=0;playing=true;
+ const item=recipes[n];history.replaceState(null,'','#'+item.id);
+ buttons.forEach((b,j)=>{b.className=j===n?'current':'';b.setAttribute('aria-pressed',String(j===n))});
+ $('h2').textContent=item.name;$('#code').textContent=item.id;
+ const fields=$('.fields');fields.replaceChildren();
+ copy[n].forEach((s,j)=>{const el=document.createElement('input');el.type='text';el.value=s;el.setAttribute('aria-label','文案 '+(j+1));el.oninput=()=>{copy[n][j]=el.value;paint()};fields.append(el)});
+ paint()
+}
+function paint(){draw(canvas,recipes[n].id,t,copy[n]);seek.value=t;out.textContent=t.toFixed(2)+' 秒';player.textContent=playing?'暂停':'播放'}
+function tick(now){if(playing){t=(t+(last?Math.min((now-last)/1000,.1):0))%seconds;paint()}last=now;requestAnimationFrame(tick)}
+player.onclick=()=>{playing=!playing;paint()};$('#repeat').onclick=()=>{t=0;playing=true;paint()};$('#next').onclick=()=>choose((n+1)%recipes.length);
+seek.oninput=()=>{t=+seek.value;playing=false;paint()};
+$('#upload').onchange=async e=>{let file=e.target.files[0];if(!file)return;let img=new Image();img.src=URL.createObjectURL(file);await img.decode();motion.setSubject(img);URL.revokeObjectURL(img.src);paint()};
+$('#reset').onclick=()=>{motion.setSubject(null);$('#upload').value='';copy[n]=[...recipes[n].copy];choose(n)};
+$('#store').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(recipes.map((r,i)=>[r.id,copy[i]])),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='copy.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+function openHash(){choose(Math.max(0,recipes.findIndex(r=>r.id===location.hash.slice(1))))}
+window.addEventListener('hashchange',openHash);openHash();if(!location.search.includes('render'))requestAnimationFrame(tick)
+</script></html>

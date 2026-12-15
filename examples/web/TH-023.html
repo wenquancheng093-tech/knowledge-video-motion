@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>标题检索放大</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#141519;font-family:"PingFang SC",system-ui,sans-serif}
+main{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit));background:#17191e;color:#f7f7f9;overflow:hidden}
+h1,p{margin:0}
+
+main{display:grid;place-items:center;background:#191b20}.stage{width:1040px;height:330px;position:relative}.text{position:absolute;inset:0;display:grid;place-items:center;font-size:121px;line-height:1.2;letter-spacing:.025em;font-weight:800;color:#65beff;white-space:nowrap}
+.lens{position:absolute;left:0;top:0;width:244px;height:244px;overflow:hidden;border:2px solid #d2dce7;border-radius:50%;background:#191b20}.copy{width:1040px;height:330px;transform-origin:0 0}
+</style><script src="motion.js"></script></head>
+<body><main data-composition-id="TH-023" data-start="0" data-duration="4.8" data-width="1280" data-height="720" data-fps="30"><div class="stage"><h1 class="text">选择合适工具</h1><div class="lens" aria-hidden="true"><div class="text copy"></div></div></div></main>
+<script>
+function fit(){document.documentElement.style.setProperty('--fit',Math.min(innerWidth/1280,innerHeight/720));}
+fit();addEventListener('resize',fit);
+const tl=clipMotion.timeline({paused:true});
+
+const base=document.querySelector('h1'),lens=document.querySelector('.lens'),copy=document.querySelector('.copy');
+copy.textContent=base.textContent;
+const cursor={x:838},cy=165,radius=122,zoom=1.52;
+function place(){
+  clipMotion.set(lens,{x:cursor.x-radius,y:cy-radius});
+  clipMotion.set(copy,{x:radius-2-cursor.x*zoom,y:radius-2-cy*zoom,scale:zoom});
+}
+place();
+tl.from(lens,{opacity:0,duration:.2},.30);
+tl.to(cursor,{x:292,duration:1.15,ease:'power1.inOut',onUpdate:place},.72);
+tl.to(cursor,{x:264,duration:.30,ease:'power2.out',onUpdate:place},1.87);
+tl.to(lens,{opacity:0,duration:.25},3.95);
+
+tl.to({},{duration:.01},4.79);
+window.__timelines={'TH-023':tl};tl.play();document.addEventListener('click',()=>tl.restart());
+</script></body></html>

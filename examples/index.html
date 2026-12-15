@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>口播剪辑动效库 · 选片</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#24242c;--light:#706e75;--line:#e0dfdf;--paper:#faf9f6;--red:#ad3a20}
+body{margin:0;background:var(--paper);font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:var(--ink)}
+header,main{width:min(1240px,94%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 16px;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}h1{font-size:22px}h2{font-size:25px;line-height:1.3}small,output{font-size:13px;color:var(--light)}
+.logo{display:inline-block;background:var(--red);border-radius:5px;width:22px;height:22px;vertical-align:-2px;margin-right:11px;clip-path:polygon(0 0,100% 0,100% 34%,41% 34%,41% 66%,80% 66%,80% 100%,0 100%)}
+main{display:grid;grid-template-columns:minmax(275px,29%) 1fr;gap:3.6%;padding:25px 0}
+input,button,a{font:inherit;color:inherit}
+input{background:#fff;border:1px solid #d4d1cb;border-radius:9px;padding:11px 14px;width:100%}
+button{border:0;background:transparent;cursor:pointer;text-align:left}
+.filters{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0;align-items:center}
+.filters button{font-size:14px;padding:5px 7px;border-radius:50px;background:#ebe9e5}
+.filters [aria-pressed=true],a{background:var(--ink);color:#fff}
+output{margin-left:auto}
+nav{max-height:calc(100vh - 223px);overflow:auto}
+nav button{display:block;width:100%;padding:12px;border-bottom:1px solid var(--line);line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+nav button[aria-current=true]{color:#8d280e;font-weight:600;background:#f8e5d9;border-radius:8px;border-color:transparent}
+nav button:hover{background:#f2ece5}
+b{font:600 12px ui-monospace,monospace;letter-spacing:.03em;color:var(--red);margin-right:10px}
+section{min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+a{display:inline-block;padding:9px 14px;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap}
+#stage{position:relative;aspect-ratio:16/9;width:100%;background:#191b25;border-radius:14px;overflow:hidden;display:grid;place-items:center;color:white}
+iframe,canvas{width:100%;height:100%;position:absolute;top:0;left:0;border:0}
+#stage div{max-width:88%;padding:4%;font-size:15px;overflow-wrap:anywhere}
+code{color:#ffd4bb;display:block;margin:16px 0;font-size:15px}
+dl{display:grid;grid-template-columns:78px 1fr;gap:13px 16px;margin:22px 0}
+dt{color:var(--red);font-weight:600}
+dd{margin:0}
+@media(max-width:820px){main{display:flex;flex-direction:column;gap:23px}nav{max-height:145px}header{flex-wrap:wrap}h2{font-size:20px}h1{font-size:19px}dl{font-size:15px;gap:9px;grid-template-columns:65px 1fr}#stage div,code{font-size:12px}code{margin:6px 0}}
+#stage video{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#howto:not([hidden]){display:block;padding:12px 16px;margin-top:12px;background:#f0ebe2;border-radius:10px;color:#393330;font-size:14px;overflow-wrap:anywhere}
+#howto code{color:#872d16;margin:7px 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><header><h1><i class="logo"></i>口播剪辑动效库</h1><small>73 个主编号　/　10 个变体　·　持续更新中</small></header>
+<main><aside><input type="search" placeholder="搜编号、关键词或场景" aria-label="搜索动效">
+<div class="filters"><button data-tag="">全部</button><button data-tag="TH">口播与录屏</button><button data-tag="FX">知识排版</button><button data-tag="new">本次新增</button><output></output></div>
+<nav aria-label="示例"></nav></aside>
+<section><div class="top"><div><b id="meta"></b><h2></h2></div><a target="_blank" rel="noopener"></a></div>
+<div id="stage"></div><div id="howto" hidden></div>
+<dl><dt>动效效果</dt><dd id="action"></dd><dt>使用场景</dt><dd id="scene"></dd><dt>注意点</dt><dd id="note"></dd></dl>
+</section></main>
+<script src="presenter/scenes.js"></script>
+<script>
+const list=[
+ {
+  "id": "TH-001",
+  "name": "人物让位给证据",
+  "action": "证据页接管主画面，人物在侧边/角落小窗继续出现",
+  "scene": "口播转实证、产品界面、案例展示",
+  "note": "保住证据可读尺寸；可先切证据画面，再出现小窗",
+  "url": "web/TH-001.html"
+ },
+ {
+  "id": "TH-002",
+  "name": "同屏口播信息卡",
+  "action": "人物位置稳定，旁边卡片按讲述替换",
+  "scene": "边讲边展示 1—3 个要点",
+  "note": "卡片短句化，别把完整字幕再抄一遍",
+  "url": "web/TH-002.html"
+ },
+ {
+  "id": "TH-003",
+  "name": "总览到单项",
+  "action": "先给全列表，再突出当前项并进入详情",
+  "scene": "工具清单、多个方案逐个讲",
+  "note": "保留序号/目录位置感；详情文字不超量",
+  "url": "web/TH-003.html"
+ },
+ {
+  "id": "TH-003-flip",
+  "name": "总览翻到详情",
+  "action": "缩略图填满网格，整面卡翻到单个项目的详情",
+  "scene": "回顾一套工具，展开其中一项",
+  "note": "翻面前先让观众看清目标，背面保留同一缩略图或名称。",
+  "url": "presenter/index.html#TH-003-flip"
+ },
+ {
+  "id": "TH-004",
+  "name": "并列卡逐项聚焦",
+  "action": "多卡同屏，当前项增强，其余退后",
+  "scene": "2—4 项比较、并列理由",
+  "note": "同屏数量受画幅限制；不让非当前项消失到无法比较",
+  "url": "web/TH-004.html"
+ },
+ {
+  "id": "TH-004-center",
+  "name": "三卡轮换到前排",
+  "action": "三张卡保留身份，讲到的一张移至中间放大，前一张退到侧边",
+  "scene": "三种模式、方案轮播、作品选样",
+  "note": "读数时停稳。多列参数要逐行比较时保持固定位置。",
+  "url": "continuity/render.py"
+ },
+ {
+  "id": "TH-004-choice",
+  "name": "选项逐行反白锁定",
+  "action": "列表先完整呈现，浅底深字的选区从 A 移到 B、C，最终答案改为强调色",
+  "scene": "问答、投票揭晓、几个选项里做最终推荐",
+  "note": "行距固定，让高亮移动时正文保持原位。没有最终选择时可停在普通高亮态。",
+  "url": "web/TH-004-choice.html"
+ },
+ {
+  "id": "TH-004-portrait",
+  "name": "竖屏并列卡逐项聚焦",
+  "action": "纵向叠放卡片，按语义轮流强调当前项",
+  "scene": "竖屏清单、方案比较、卖点并列",
+  "note": "保留其它卡片的辨识度，底部让出字幕和互动区。",
+  "url": "web/TH-004-portrait.html"
+ },
+ {
+  "id": "TH-005",
+  "name": "章节标题桥",
+  "action": "短标题独占一拍，再进入新段落",
+  "scene": "新话题、新步骤、多场景教程",
+  "note": "章节名指明切换内容；不要每句都插",
+  "url": "web/TH-005.html"
+ },
+ {
+  "id": "TH-006",
+  "name": "页内条件递进",
+  "action": "同页逐项补充条件，既有信息保留",
+  "scene": "判断条件、流程、因果展开",
+  "note": "累积后仍要能读；与整页翻页分开",
+  "url": "web/TH-006.html"
+ },
+ {
+  "id": "TH-007",
+  "name": "关键词字幕强调",
+  "action": "基础字幕正常更新，关键词变色/增重/短暂放大",
+  "scene": "观点句、转折、数字",
+  "note": "只强调真正的语义重音；避免整行都闪",
+  "url": "web/TH-007.html"
+ },
+ {
+  "id": "TH-007-type",
+  "name": "光标跟随短指令",
+  "action": "固定输入区按语义输入，光标贴着字尾，关键短语换色后停住",
+  "scene": "呈现可复制的短指令、搜索词、字幕重点",
+  "note": "保留否定词。长提示词展示整段，避免逐字等待。",
+  "url": "continuity/render.py"
+ },
+ {
+  "id": "TH-008",
+  "name": "录屏目标聚焦",
+  "action": "全局界面转局部切近，箭头、光标提示目标",
+  "scene": "点击按钮、输入框、菜单",
+  "note": "保留操作上下文；已有鼠标跟随时避免全程缩放",
+  "url": "web/TH-008.html"
+ },
+ {
+  "id": "TH-009",
+  "name": "输入到结果",
+  "action": "输入、必要等待、结果依次呈现",
+  "scene": "AI 工具、软件工作流教程",
+  "note": "不用结果截图冒充完整操作；剪除无信息等待",
+  "url": "web/TH-009.html"
+ },
+ {
+  "id": "TH-009-drawer",
+  "name": "画面收小与评论区上推",
+  "action": "主画面等比缩到上方，下方抽屉升起，输入后出现反馈",
+  "scene": "演示评论区操作、底部面板交互",
+  "note": "示范用虚构界面。真实操作须有反馈依据，展示前隐去账号信息。",
+  "url": "presenter/index.html#TH-009-drawer"
+ },
+ {
+  "id": "TH-010",
+  "name": "白板关系累积",
+  "action": "图形和文字逐段绘制，关系线逐步补全",
+  "scene": "抽象概念、流程、机制",
+  "note": "先后顺序跟讲解一致；累计画面不能过满",
+  "url": "web/TH-010.html"
+ },
+ {
+  "id": "TH-011",
+  "name": "进度点换页",
+  "action": "章节编号/进度点保持，主体内容按项更替",
+  "scene": "多项目、多工具系列",
+  "note": "进度应反映真实顺序，不做无意义装饰",
+  "url": "web/TH-011.html"
+ },
+ {
+  "id": "TH-012",
+  "name": "卡片页淡出再入",
+  "action": "原卡片页退出，新页卡片错时出现",
+  "scene": "从一组信息转另一组",
+  "note": "整页切换与页内入场分别定时",
+  "url": "web/TH-012.html"
+ },
+ {
+  "id": "TH-013",
+  "name": "纸边擦除",
+  "action": "纸张边缘掠过画面，露出下一章节",
+  "scene": "风格化章节换场",
+  "note": "仅当整体视觉适配；不要替代信息逻辑",
+  "url": "web/TH-013.html"
+ },
+ {
+  "id": "TH-014",
+  "name": "流程节点连接",
+  "action": "节点、箭头、结果卡沿流程出现",
+  "scene": "工作流、因果、双 Agent 配合",
+  "note": "动线和讲述顺序一致，节点标签可读",
+  "url": "web/TH-014.html"
+ },
+ {
+  "id": "TH-015",
+  "name": "界面上叠结论",
+  "action": "录屏保留为背景，局部盖短标签/数值/判断",
+  "scene": "从界面提炼一个结论",
+  "note": "不遮挡关键操作；把叠字与原界面区分",
+  "url": "web/TH-015.html"
+ },
+ {
+  "id": "TH-015-focus",
+  "name": "背景虚化补要点",
+  "action": "示例留在原位，背景失焦，说明分行出现，读完回到清晰原景",
+  "scene": "从示例提炼方法、在产品展示间补两条提醒",
+  "note": "别虚化观众正在读的证据，例字与背景分层。",
+  "url": "continuity/render.py"
+ },
+ {
+  "id": "TH-016",
+  "name": "低动效口播基线",
+  "action": "人物稳定，字幕与章节标签承担节奏",
+  "scene": "长篇经验、观点密集但证据少",
+  "note": "信息量和镜头变化以内容为准",
+  "url": "web/TH-016.html"
+ },
+ {
+  "id": "TH-017",
+  "name": "指标卡浮起计数",
+  "action": "面板推近，指标卡逐张浮起计数，归位后拉回全景",
+  "scene": "同页解释两三个核心指标、运营复盘、产品实测",
+  "note": "每次只读一张，保留单位与前项终值。",
+  "url": "web/TH-017.html"
+ },
+ {
+  "id": "TH-018",
+  "name": "同画布斜移换焦",
+  "action": "两张素材固定在大画布的不同位置，镜头从第一张拉开，斜移后停在第二张",
+  "scene": "从 A 方案讲到相关的 B 方案；界面总览转相邻区域",
+  "note": "横屏可横向偏移，竖屏将站点上下错开。连续快速运镜中别放必须读的字。",
+  "url": "web/TH-018.html"
+ },
+ {
+  "id": "TH-019",
+  "name": "骨架分区填充",
+  "action": "固定好各区空位，按讲解顺序将主图和字段逐一填进去",
+  "scene": "产品参数页、软件看板、信息较密的知识卡",
+  "note": "骨架与实物边界对齐，填充时不重排之前的元素。竖屏先主图再堆叠字段。",
+  "url": "web/TH-019.html"
+ },
+ {
+  "id": "TH-020",
+  "name": "多图落下收拢",
+  "action": "候选图先错落进入，落选项退出，入选项收成一组",
+  "scene": "多选少、入围名单、选品推荐",
+  "note": "旁白应交代筛选理由。竖屏可收成上二下一的三张卡。保留每张图的身份，避免筛选前后换图。",
+  "url": "web/TH-020.html"
+ },
+ {
+  "id": "TH-021",
+  "name": "五条切片换图",
+  "action": "两张等大图共用一扇窗口，新图五个竖条错时向上进入，最后拼完整",
+  "scene": "同系列产品、版本、作品的连续切换",
+  "note": "所有切片共享同一底图坐标。竖屏窗口窄时可减至三条，完整图停稳后再讲参数。",
+  "url": "web/TH-021.html"
+ },
+ {
+  "id": "TH-022",
+  "name": "关键词碰撞替换",
+  "action": "旧词先出现，新词从左向右滑入，同时把旧词推出；新词占据原来的阅读位置",
+  "scene": "纠正常见误解、从旧流程切到新方法、解释前后变化",
+  "note": "两词共享基线，碰撞安排在语义转折处。按字宽计算出入场距离，确保落稳后旧词完全退出。",
+  "url": "web/TH-022.html"
+ },
+ {
+  "id": "TH-023",
+  "name": "标题检索放大",
+  "action": "标题整行可读，局部圆形镜片沿字面扫过，落在要强调的几个字上",
+  "scene": "工具名、产品名、术语中只有一部分需要强调",
+  "note": "镜内外使用同一份文字及排版，才能让同一个字在镜片下放大。真人画面把镜片留在脸部下方。",
+  "url": "web/TH-023.html"
+ },
+ {
+  "id": "TH-024",
+  "name": "环轨卡片绕主体",
+  "action": "多张卡沿椭圆前后绕行，正前卡最大，侧卡变窄，后卡受主体遮挡",
+  "scene": "人物或产品居中，开场预览同主题的多个成果",
+  "note": "轨道避开脸、商标及字幕；需读数时在正前方停稳。",
+  "url": "layers/render.py"
+ },
+ {
+  "id": "TH-024-deck",
+  "name": "卡片环绕",
+  "action": "多张竖卡有前有后地绕过主体，正面卡在胸前放大",
+  "scene": "盘点作品、介绍一组工具",
+  "note": "不挡脸和字幕。需读参数时停下，或改用并列卡。",
+  "url": "presenter/index.html#TH-024-deck"
+ },
+ {
+  "id": "TH-025",
+  "name": "人后大字揭题",
+  "action": "短标题在主体背后按阅读顺序显现，头和手遮住局部笔画",
+  "scene": "口播开题、反问、报章名、产品关键词",
+  "note": "先验整词可读，再做错时入场。长句留给字幕，检查抠像边沿。",
+  "url": "layers/render.py"
+ },
+ {
+  "id": "TH-025-cover",
+  "name": "杂志封面",
+  "action": "高挑的衬线刊头从上方落下，回弹一次，主体压在刊头前",
+  "scene": "自我介绍、系列或产品亮相",
+  "note": "留顶空。人名和品牌须能辨认，中文长名不要强行拉高。",
+  "url": "presenter/index.html#TH-025-cover"
+ },
+ {
+  "id": "TH-025-rise",
+  "name": "头后大字",
+  "action": "短标题从头顶后方升起，一次停稳",
+  "scene": "开场第一次说出主题",
+  "note": "让发顶只盖少量笔画，长句用普通字幕。",
+  "url": "presenter/index.html#TH-025-rise"
+ },
+ {
+  "id": "TH-026",
+  "name": "否定词划线",
+  "action": "先亮出原词，随否定词逐项横划",
+  "scene": "排除误解、说明省去了哪些操作",
+  "note": "划线后保留字形和辨认时间。",
+  "url": "cues/render.py"
+ },
+ {
+  "id": "TH-027",
+  "name": "缩略图墙展开转场",
+  "action": "多张缩略图铺满，再收回单一主画面",
+  "scene": "开场作品集、批量成果转一个案例",
+  "note": "小图交代数量，数据和细节留给单图。",
+  "url": "cues/render.py"
+ },
+ {
+  "id": "TH-028",
+  "name": "波形关键词触发卡",
+  "action": "播放头过标记时同步亮词并弹卡",
+  "scene": "展示口播卡点、讲解音画同步",
+  "note": "根据实际录音定位；普通口播可隐藏波形。",
+  "url": "cues/render.py"
+ },
+ {
+  "id": "TH-029",
+  "name": "母版卡展开为实例",
+  "action": "展示一张母版，再展开同版的多个实例",
+  "scene": "模板复用教学、同一结构换多组数据",
+  "note": "字段位置稳定，数值、单位与图形一起校对。",
+  "url": "cues/render.py"
+ },
+ {
+  "id": "TH-030",
+  "name": "作品长廊推进",
+  "action": "多层作品从两侧掠过，视线沿中轴推到一件作品并停稳",
+  "scene": "开场从一批成片中挑出一个案例",
+  "note": "只读最后一张。需要逐项比较时改用同屏卡片。",
+  "url": "weekly/render.py"
+ },
+ {
+  "id": "TH-031",
+  "name": "卡片入槽点亮",
+  "action": "能力卡滑入空槽，接点依次亮起，最后确认启用",
+  "scene": "安装剪辑 Skill、接入插件、接通工作流",
+  "note": "接点表示连接状态。真实成功以界面反馈为准。",
+  "url": "weekly/render.py"
+ },
+ {
+  "id": "TH-032",
+  "name": "原文摘条放大",
+  "action": "原页压暗，关键行独立放大，再标出句中限制条件",
+  "scene": "规则、设置、提示词、参数或文档证据",
+  "note": "保留否定词和单位。用原文裁片或核对过的排版。",
+  "url": "weekly/render.py"
+ },
+ {
+  "id": "TH-033",
+  "name": "总数浮现与标签围合",
+  "action": "总数先出现，短标签错时围在四周，再收回主数字",
+  "scene": "片头报总量、概览步骤或素材分类",
+  "note": "先核对数字与单位。细讲顺序时换成流程图。",
+  "url": "weekly/render.py"
+ },
+ {
+  "id": "TH-034",
+  "name": "画面分层拆解",
+  "action": "同一画面分开为底图、主体、标题三层，逐层标注后合回",
+  "scene": "解释视频包装、产品合成或图层关系",
+  "note": "按真实遮挡顺序分层。引线避开主体，合回时位置不漂。",
+  "url": "weekly/render.py"
+ },
+ {
+  "id": "TH-035",
+  "name": "成片反拉进时间线",
+  "action": "同一帧缩入预览窗，显出轨道和关键帧，再推回成片",
+  "scene": "先看效果再讲做法、从成片转入剪辑教程",
+  "note": "两端使用同一帧。软件教学用真实工程，保留播放头位置。",
+  "url": "weekly/render.py"
+ },
+ {
+  "id": "TH-036",
+  "name": "删词与波形同步收拢",
+  "action": "口头禅和对应波形同时标出，删去后两侧片段同步合拢",
+  "scene": "自动粗剪、去口癖、解释静音删减",
+  "note": "用词级时间码驱动，先试听再删。不得虚报节省时长。",
+  "url": "weekly/render.py"
+ },
+ {
+  "id": "TH-037",
+  "name": "截图上墙",
+  "action": "先贴头顶的横向消息，再沿肩线补两侧截图",
+  "scene": "后台反馈、聊天记录、评论举证",
+  "note": "先脱敏。密集截图仅交代数量，关键证据单独放大。",
+  "url": "presenter/index.html#TH-037"
+ },
+ {
+  "id": "TH-038",
+  "name": "身后图表",
+  "action": "网格在身后出现，折线从左画到右，末端亮起并补结论",
+  "scene": "涨粉、趋势、阶段变化",
+  "note": "终点和关键拐点避开头部，正式数据标明周期、单位和来源。",
+  "url": "presenter/index.html#TH-038"
+ },
+ {
+  "id": "TH-039",
+  "name": "走进界面",
+  "action": "桌面界面从上方落到人物后面，文件缩略图逐个进入",
+  "scene": "电脑教学、软件操作",
+  "note": "人物站在空白区。需要观众跟做时转清晰的全屏录屏。",
+  "url": "presenter/index.html#TH-039"
+ },
+ {
+  "id": "TH-040",
+  "name": "手机样机",
+  "action": "手机从侧面滑入肩旁，带轻微倾角，屏幕内容独立播放",
+  "scene": "手机录屏、移动端功能展示",
+  "note": "录屏裁在屏幕内，关键点击不能被手、刘海或圆角挡住。",
+  "url": "presenter/index.html#TH-040"
+ },
+ {
+  "id": "TH-041",
+  "name": "清单打勾",
+  "action": "同一清单依次勾选，计数和进度条随完成状态同步推进",
+  "scene": "多步任务、确认进度",
+  "note": "说到不等于完成。只有介绍并列选项时改用 TH-004。",
+  "url": "presenter/index.html#TH-041"
+ },
+ {
+  "id": "TH-042",
+  "name": "标题贴墙",
+  "action": "短标题写在错落的小纸片上，逐行贴满头顶和两侧",
+  "scene": "总结观点、回顾本期关键词",
+  "note": "围出头部留白，每张只放一个短词，讲解新概念时应减少张数。",
+  "url": "presenter/index.html#TH-042"
+ },
+ {
+  "id": "TH-043",
+  "name": "手绘描边",
+  "action": "白色手绘线沿主体轮廓生长，皇冠、气泡和符号分拍画出",
+  "scene": "吐槽、反问、讲故事",
+  "note": "跟随真实轮廓，轻微抖线避开脸和字幕。严肃结论慎用。",
+  "url": "presenter/index.html#TH-043"
+ },
+ {
+  "id": "TH-044",
+  "name": "剪纸拼贴",
+  "action": "主体带毛边白纸轮廓，纸底、邮票、星星与前景逐层拼入",
+  "scene": "日常故事、案例引入、节日主题",
+  "note": "人物轮廓随动作更新，装饰入场后停住，给证据让位。",
+  "url": "presenter/index.html#TH-044"
+ },
+ {
+  "id": "TH-045",
+  "name": "一键换景",
+  "action": "前景主体留在原位，背景从左到右擦换为干净工作区",
+  "scene": "背景杂乱、讲到案例切入新环境",
+  "note": "检查发丝和手指边缘。换景只是视觉设计，不代表实际只需一步。",
+  "url": "presenter/index.html#TH-045"
+ },
+ {
+  "id": "TH-046",
+  "name": "同轮廓匹配切",
+  "action": "画面更换时，圆弧、斜线或物体边缘落在同一位置",
+  "scene": "一句串起几个场景、产品细节或章节开场",
+  "note": "先比轮廓顶点、宽度和运动方向。讲操作因果时让位给真实过程。",
+  "url": "continuity/render.py"
+ },
+ {
+  "id": "TH-047",
+  "name": "按钮展开成结果卡",
+  "action": "短按钮先横向展开为输入框，再向上下撑开为内容卡",
+  "scene": "讲搜索、生成、参数改变界面形态",
+  "note": "轮廓先动，内容后进。演示真实软件时用实录，别伪造交互。",
+  "url": "continuity/render.py"
+ },
+ {
+  "id": "TH-048",
+  "name": "单帧叠成序列再播放",
+  "action": "一张静帧逐张叠出时间顺序，收回同一画框后连续播放",
+  "scene": "解释帧率、延时、动作分解和逐张合成",
+  "note": "各层是同一对象的不同时间。讲空间分层用 TH-034。",
+  "url": "continuity/render.py"
+ },
+ {
+  "id": "TH-049",
+  "name": "A/B 盲测揭晓",
+  "action": "两项先隐去身份，给出判断时间，原位揭晓并指出区别",
+  "scene": "比较降噪、修图、模型输出或商品实测",
+  "note": "两项的标签和位置锁定。缺少可验证答案时只比较，不宣布胜负。",
+  "url": "continuity/render.py"
+ },
+ {
+  "id": "TH-050",
+  "name": "分镜卡依次落轨",
+  "action": "一张参考画面拆出多段，镜头卡与时间线片段一一对应，播放头走过当前段",
+  "scene": "讲自动粗剪、补画面、素材如何编成一条片",
+  "note": "镜头与轨道顺序相同，剪点按声音重定。展示真实工程时核实段长。",
+  "url": "continuity/render.py"
+ },
+ {
+  "id": "FX-001",
+  "name": "短句分层强调",
+  "action": "短句分层入场，关键词随后变色或放大，视线从主句落到重点。",
+  "scene": "一句话中有明确的结论、卖点或转折词；适合作为章节短标题。",
+  "note": "每层保持短句，强调色只给关键内容；长段解释拆页。横竖屏重新确定文字栏宽，正式片按旁白重定时。",
+  "url": "web/FX-001.html"
+ },
+ {
+  "id": "FX-002",
+  "name": "大数字与解释分栏",
+  "action": "数字先入场，说明文字随后补足含义；横屏以左右分栏呈现。",
+  "scene": "核心参数、比例、价格或统计结果需要先抓住注意力，再解释“数字意味着什么”。",
+  "note": "数字、单位和口径必须准确且同组呈现；解释不能小到读不清。示范数值只作占位。",
+  "url": "web/FX-002.html"
+ },
+ {
+  "id": "FX-003",
+  "name": "大字锚点与参数注释",
+  "action": "一个大字或短词固定视觉中心，数字和注释依次在旁边出现。",
+  "scene": "用一个概念带出一项关键参数与其解读，例如续航、容量、效率。",
+  "note": "锚点保持简短；数字和注释的对应关系清晰，勿让大字盖住说明。",
+  "url": "web/FX-003.html"
+ },
+ {
+  "id": "FX-004",
+  "name": "提问与答案叠层",
+  "action": "问句建立悬念，重点标题在前景叠出或接替。",
+  "scene": "开场提出购买疑问，随后给出核心判断或引出章节主题。",
+  "note": "问题与后续答案要真正对应；装饰性大问号不能抢正文阅读。",
+  "url": "web/FX-004.html"
+ },
+ {
+  "id": "FX-005",
+  "name": "透视短标题",
+  "action": "短标题以透视、转动与回正形成空间感。",
+  "scene": "章节转场、短卖点或重点词强调。",
+  "note": "只给短词使用，落稳后要留阅读时间。",
+  "url": "web/FX-005.html"
+ },
+ {
+  "id": "FX-006",
+  "name": "递进文字逐项强调",
+  "action": "旧句退为低对比背景，新一句到前景成为当前重点。",
+  "scene": "原因逐条递进、问题到结论、连续补充的卖点。",
+  "note": "已讲信息应可辨但不抢当前句；信息量大时改为清单页。本片只示范一种层次排版。",
+  "url": "web/FX-006.html"
+ },
+ {
+  "id": "FX-007",
+  "name": "双向短句合流",
+  "action": "两段短句从相反方向露出，先组成一行，再重排为主次两行。",
+  "scene": "前提与结论、现象与原因，或两个相关卖点汇成一个判断。",
+  "note": "两段文字都要短；重排后不要叠压到无法辨认。方向与距离需按画幅重算。",
+  "url": "web/FX-007.html"
+ },
+ {
+  "id": "FX-008",
+  "name": "字体层级与语义断句",
+  "action": "长句先显示解释，再以字体、字号和颜色突出结论。",
+  "scene": "知识口播、参数解读或产品建议中需要突出一句核心判断。",
+  "note": "按语义拆句，整页字体不宜过多；文字变长时先重排，不一味缩小字号。",
+  "url": "web/FX-008.html"
+ },
+ {
+  "id": "FX-009",
+  "name": "字幕入场与强调组合",
+  "action": "基础句与强调句先后入场，旧句退后、重点放大到前景。",
+  "scene": "口播里的定义、问答、转折或结论句，按语义挑一种组合。",
+  "note": "不要在同一句堆叠多种效果。",
+  "url": "web/FX-009.html"
+ },
+ {
+  "id": "FX-010",
+  "name": "并列卡片逐项强调",
+  "action": "本片演示 C 变体：三张商品卡先叠放，再由左向右依次展开。",
+  "scene": "三个理由、三个产品或三项差异的并列讲解；C 变体尤其适合三件商品并排呈现。",
+  "note": "保持卡片尺寸和字段一致；超过三项时分页。",
+  "url": "web/FX-010.html"
+ },
+ {
+  "id": "FX-011",
+  "name": "主信息框与辅助视窗",
+  "action": "大圆角框承载主要信息或产品画面，角落小视窗补充局部细节。",
+  "scene": "需要同时讲解内容和展示产品、讲解者或使用情境。",
+  "note": "辅助视窗不遮挡标题与重要数据；无人物时可换产品局部，或直接扩大主信息框。",
+  "url": "web/FX-011.html"
+ },
+ {
+  "id": "FX-012",
+  "name": "主画面与局部特写窗",
+  "action": "主画面展示整体信息，小圆窗补充局部或讲解主体。",
+  "scene": "讲产品整体时同步放大细节，或用小窗承载补充画面。",
+  "note": "小窗只讲一个局部，避免和主画面争夺焦点；圆形裁切前检查关键内容。",
+  "url": "web/FX-012.html"
+ },
+ {
+  "id": "FX-013",
+  "name": "主体与信息台",
+  "action": "主体先建立视觉焦点，信息台随后进入并承载名称或要点。",
+  "scene": "产品展示配参数、人物讲解配知识点，或一件物品配简短说明。",
+  "note": "主体与信息台分区清楚；信息台文字增多时扩容或拆页，不能盖住主体关键部位。",
+  "url": "web/FX-013.html"
+ },
+ {
+  "id": "FX-014",
+  "name": "三分区素材组合",
+  "action": "三个素材区依次揭示，同一主体可跨区形成层次。",
+  "scene": "三种场景、三个产品细节或一组并列证据。",
+  "note": "素材彼此要有明确关系；跨区主体不可挡住证据和说明。横屏三列，竖屏重新排三行。",
+  "url": "web/FX-014.html"
+ },
+ {
+  "id": "FX-015",
+  "name": "双区斜线分屏",
+  "action": "两个画面由斜线分隔并依次入场，一侧讲主体、一侧展示操作或结果。",
+  "scene": "商品与使用场景、讲解者与演示、问题与结果并列展示。",
+  "note": "斜线不要切过文字、脸部或商品关键部件；无人物时两侧可分别放产品与证据。",
+  "url": "web/FX-015.html"
+ },
+ {
+  "id": "FX-016",
+  "name": "留白与水墨主题图",
+  "action": "大块留白先建立气氛，主题图或产品与短标题分层显现。",
+  "scene": "风格化章节引入、故事性商品介绍、单一主题的情绪铺垫。",
+  "note": "适合少量文字；水墨质感属于风格选择，知识密集页应优先保证可读。",
+  "url": "web/FX-016.html"
+ },
+ {
+  "id": "FX-017",
+  "name": "场景框与主体出框",
+  "action": "场景画面被限定在框内，主体局部越过框边形成空间层次。",
+  "scene": "产品或人物从场景中突出，旁边留空间放短标题。",
+  "note": "出框主体和框内画面应匹配；横屏无需把素材压成狭窄横条。检查蒙版边缘与标题留白。",
+  "url": "web/FX-017.html"
+ },
+ {
+  "id": "FX-018",
+  "name": "标签滑块与素材联动",
+  "action": "高亮块移动到当前标签，文字颜色与对应素材同步切换。",
+  "scene": "三种模式、三个场景、三个产品卖点按顺序讲解。",
+  "note": "标签、颜色和素材必须同一状态驱动；高亮只表示当前讲解项，不默认代表排名。",
+  "url": "web/FX-018.html"
+ },
+ {
+  "id": "FX-019",
+  "name": "清单逐项聚焦",
+  "action": "选中框逐行移动，当前图标放大、当前文字揭示，已讲文字保留。",
+  "scene": "功能清单、配件组成、步骤或产品要点逐条说明。",
+  "note": "放大图标不能撞字；已经揭示的项目继续可读。选择焦点不是优劣排序。",
+  "url": "web/FX-019.html"
+ },
+ {
+  "id": "FX-020",
+  "name": "配置表纵深铺展",
+  "action": "多张方案卡从重叠状态向两侧和纵深展开，中央方案最大并成为阅读焦点。",
+  "scene": "要先交代“有多套方案可选”，再进入其中一套细讲；适合配置组合、商品套装或不同档位方案的章节引入。",
+  "note": "侧卡只承担“还有其他选择”的提示，细参数留给中央卡或下一页。卡片整体移动，文字不单独飞散；竖屏应减少卡数并改为纵向错层。",
+  "url": "web/FX-020.html"
+ },
+ {
+  "id": "FX-021",
+  "name": "商品清单整轨横移",
+  "action": "固定品类标题；商品图、名称与价签组成卡片，整组横向滑动，新商品进入、旧商品退出。",
+  "scene": "同一品类有多款商品，要在开头展示选择范围、价格跨度或商品阵容。横屏可双排；竖屏改为单排大卡或短轨。",
+  "note": "商品与自己的价签必须同组移动。少量商品或需要逐件讲复杂参数时，改用静态详情页。速度和停留按实际商品数、文案与旁白调整；示范编号、解释小字和示意价格不进入成片。",
+  "url": "web/FX-021.html"
+ },
+ {
+  "id": "FX-022",
+  "name": "价位分区与条件逐条累加",
+  "action": "同一档位内商品保持可见，筛选条件逐条出现并保留；换档时商品、价位与条件整页切换。",
+  "scene": "按预算、等级或人群分档讲选购建议，每档都需要展示对应商品和判断理由。横屏可左右分区；竖屏改为上下分区、必要时拆页。",
+  "note": "价位、商品和条件必须对应；旧条件出现后不要随下一条消失。条件过长或商品过多就拆页，价格须核实。实际停留按阅读量重定；示范中的动效解释、底部步骤、示意区间等小字不进入成片。",
+  "url": "web/FX-022.html"
+ },
+ {
+  "id": "FX-023",
+  "name": "价位锚点切入三栏商品参数页",
+  "action": "预算区间大字先建立价位档，再切入商品与价格、关键参数、优势与不足三栏详情页。",
+  "scene": "在某个预算档中讲一件代表商品，观众需要同时看到“是什么、参数如何、优缺点是什么”。",
+  "note": "价格口径与商品必须对应，参数只选影响决策的项目。竖屏拆为连续短页，不缩小三栏；若只讲一句卖点，不需要用满三栏。",
+  "url": "web/FX-023.html"
+ }
+];
+const $=s=>document.querySelector(s),stage=$('#stage'),nav=$('nav'),input=$('input'),link=$('a');
+let tag='',selected=location.hash.slice(1)||'TH-024-deck',tick=0;
+function show(item){
+ cancelAnimationFrame(tick);
+ const last=stage.querySelector('video');if(last)last.pause();
+ const help=$('#howto');help.hidden=true;help.replaceChildren();stage.replaceChildren();$('section').hidden=!item;
+ if(!item)return;
+ selected=item.id;
+ if(location.hash!=='#'+selected){try {history.replaceState(null,'','#'+selected)} catch {}}
+ const py=item.url.endsWith('.py'),editor=item.url.startsWith('presenter');
+ for(const b of nav.children)b.setAttribute('aria-current',b.dataset.key===selected);
+ $('h2').textContent=item.name;$('#meta').textContent=item.id+'  /  '+(py?'Python 源码':editor?'可改文案':'网页示范');
+ for(const k of ['action','scene','note'])$('#'+k).textContent=item[k];
+ link.href=item.url;link.textContent=py?'查看源码':editor?'编辑文案 ↗':'单独播放 ↗';
+ if(py){
+  const card=document.createElement('div'),code=document.createElement('code');
+  code.textContent='python3 examples/'+item.url+' '+item.id+' '+item.id+'.mp4';
+  card.append('修改源码后，进入含 SKILL.md 的目录重新渲染',code,'需要 Python、Pillow、FFmpeg 和中文字体。输出到新文件。');
+  if(item.id==='TH-049')card.append(' 点击播放器的音量按钮开启声音，从头试听 A、B 再看揭晓。');help.hidden=false;help.append(card);
+  const clip=document.createElement('video');
+  clip.controls=true;clip.loop=true;clip.playsInline=true;clip.muted=true;
+  clip.setAttribute('aria-label',item.name);
+  clip.src='../demos/'+item.id+'-preview.mp4';
+  clip.onerror=()=>{if(stage.contains(clip))clip.replaceWith('请下载完整仓库，或按下方命令渲染预览。')};
+  stage.append(clip);clip.play().catch(()=>{});
+ }else if(editor){
+  const canvas=document.createElement('canvas');canvas.width=960;canvas.height=540;stage.append(canvas);
+  const start=performance.now();
+  function frame(now){motion.draw(canvas,item.id,Math.max(0,now-start)/1000%motion.seconds);tick=requestAnimationFrame(frame)}
+  tick=requestAnimationFrame(frame);
+ }else{
+  const el=document.createElement('iframe');el.title=item.name;el.src=item.url;stage.append(el);
+ }
+}
+function refresh(){
+ const words=input.value.toLowerCase().trim().split(/\s+/);
+ const matches=list.filter(x=>(tag==="new"?x.url==="continuity/render.py":x.id.startsWith(tag))&&words.every(w=>/^(?:fx|th)-[0-9]{3}(?:-[a-z]+)?$/.test(w)?x.id.toLowerCase().startsWith(w):[x.id,x.name,x.action,x.scene,x.note].join(' ').toLowerCase().includes(w)));
+ $('output').textContent=matches.length+' 项';nav.replaceChildren();for(const b of document.querySelectorAll('[data-tag]'))b.setAttribute('aria-pressed',tag===b.dataset.tag);
+ for(const item of matches){
+ const b=document.createElement('button'),id=document.createElement('b');id.textContent=item.id;b.dataset.key=item.id;b.append(id,item.name);
+ b.onclick=()=>show(item);nav.append(b)
+ }
+ show(matches.find(x=>x.id===selected)||matches[0]);
+ if(!matches.length)nav.textContent='没有匹配项。试试“录屏”“价格”或“清单”。';
+ else{const active=nav.querySelector('[aria-current=true]');nav.scrollTop=Math.max(0,active.offsetTop-nav.firstChild.offsetTop-nav.clientHeight/3)}
+}
+input.oninput=refresh;for(const b of document.querySelectorAll('[data-tag]'))b.onclick=()=>{tag=b.dataset.tag;refresh()};refresh()
+</script></body></html>
